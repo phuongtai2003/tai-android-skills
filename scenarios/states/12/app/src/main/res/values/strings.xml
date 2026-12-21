@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Expenses</string>
+    <string name="list_title">My expenses</string>
+    <string name="list_empty">No expenses yet</string>
+    <string name="list_error">Could not load expenses</string>
+    <string name="list_retry">Retry</string>
+    <string name="add_title">New expense</string>
+    <string name="add_save">Save</string>
+    <string name="export_action">Export expenses</string>
+    <string name="export_sheet_title">Export expenses</string>
+    <string name="export_share_title">Share expenses</string>
+    <string name="export_previous_month">Previous month</string>
+    <string name="export_next_month">Next month</string>
+    <plurals name="export_count">
+        <item quantity="one">%d expense</item>
+        <item quantity="other">%d expenses</item>
+    </plurals>
+    <string name="export_empty">Nothing to export for %1$s</string>
+    <string name="export_button">Export</string>
+    <string name="export_retry">Retry</string>
+    <string name="export_error">Could not create the file. Check your storage and try again.</string>
+</resources>

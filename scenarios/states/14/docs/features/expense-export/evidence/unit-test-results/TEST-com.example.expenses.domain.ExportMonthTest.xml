@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.expenses.domain.ExportMonthTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T13:12:01.611Z" time="0.003">
+  <properties/>
+  <testcase name="keeps the first and last day of the month and drops the days around it" classname="com.example.expenses.domain.ExportMonthTest" time="0.0"/>
+  <testcase name="summary counts expenses and sums cents so refunds reduce the total" classname="com.example.expenses.domain.ExportMonthTest" time="0.001"/>
+  <testcase name="summary of a month without expenses is zero" classname="com.example.expenses.domain.ExportMonthTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

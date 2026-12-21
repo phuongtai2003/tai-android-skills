@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.expenses.feature.list.ExpenseListViewModelTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T13:12:01.663Z" time="0.005">
+  <properties/>
+  <testcase name="shows empty when there are no expenses" classname="com.example.expenses.feature.list.ExpenseListViewModelTest" time="0.003"/>
+  <testcase name="shows error when loading fails" classname="com.example.expenses.feature.list.ExpenseListViewModelTest" time="0.001"/>
+  <testcase name="shows content when there are expenses" classname="com.example.expenses.feature.list.ExpenseListViewModelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

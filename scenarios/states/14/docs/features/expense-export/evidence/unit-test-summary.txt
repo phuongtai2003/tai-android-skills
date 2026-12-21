@@ -1,0 +1,6 @@
+<testsuite name="com.example.expenses.data.CacheExportFileWriterTest" tests="4" skipped="0" failures="0"
+<testsuite name="com.example.expenses.domain.ExpenseCsvTest" tests="8" skipped="0" failures="5"
+<testsuite name="com.example.expenses.domain.ExportMonthTest" tests="3" skipped="0" failures="0"
+<testsuite name="com.example.expenses.domain.MoneyTest" tests="4" skipped="0" failures="3"
+<testsuite name="com.example.expenses.feature.export.ExportViewModelTest" tests="9" skipped="0" failures="0"
+<testsuite name="com.example.expenses.feature.list.ExpenseListViewModelTest" tests="3" skipped="0" failures="0"

@@ -1,0 +1,13 @@
+15:    <uses-permission android:name="com.example.expenses.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+26:            android:exported="true" >
+34:        <provider
+36:            android:authorities="com.example.expenses.fileprovider"
+37:            android:exported="false"
+38:            android:grantUriPermissions="true" >
+42:        </provider>
+43:        <provider
+45:            android:authorities="com.example.expenses.androidx-startup"
+46:            android:exported="false" >
+56:        </provider>
+67:            android:exported="true"
+74:            android:exported="true"

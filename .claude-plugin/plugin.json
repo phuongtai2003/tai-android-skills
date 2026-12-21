@@ -1,0 +1,6 @@
+{
+  "name": "android-sdlc",
+  "version": "0.3.0",
+  "description": "Skills for the whole Android development life cycle: explore, requirements, clarification, design, splitting, planning, implementation and testing, plus a flow skill that runs them in one go.",
+  "author": { "name": "Tai Nguyen" }
+}

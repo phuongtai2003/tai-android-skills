@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.expenses.data.CacheExportFileWriterTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T13:12:01.550Z" time="0.061">
+  <properties/>
+  <testcase name="throws IOException and removes the temp file when the final name is a folder" classname="com.example.expenses.data.CacheExportFileWriterTest" time="0.053"/>
+  <testcase name="writes under the exports folder and deletes only files older than 24 hours" classname="com.example.expenses.data.CacheExportFileWriterTest" time="0.004"/>
+  <testcase name="throws IOException and leaves no files when the exports path is a plain file" classname="com.example.expenses.data.CacheExportFileWriterTest" time="0.001"/>
+  <testcase name="writes UTF-8 bytes with the BOM intact" classname="com.example.expenses.data.CacheExportFileWriterTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

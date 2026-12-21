@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.expenses.feature.export.ExportViewModelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-21T13:12:01.616Z" time="0.047">
+  <properties/>
+  <testcase name="shows empty straight away for a month without expenses and does not write" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.024"/>
+  <testcase name="ignores a second export while the first is running" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.004"/>
+  <testcase name="dismissing during an export cancels it and shares nothing" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.003"/>
+  <testcase name="ignores month changes while exporting" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.002"/>
+  <testcase name="cannot go past the current month and can go back one month" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.002"/>
+  <testcase name="exports the open month and ends ready to share" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.003"/>
+  <testcase name="a new collector during an export sees one ready state, then hidden after it is handled" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.004"/>
+  <testcase name="shows error when writing fails and succeeds on retry" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.002"/>
+  <testcase name="updates count and total when expenses change while open" classname="com.example.expenses.feature.export.ExportViewModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
