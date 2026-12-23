@@ -14,7 +14,7 @@ Turn the approved plan into working code that looks like the rest of the project
 
 - Every step in the plan is done and ticked.
 - Unit, UI and e2e tests from the plan are written.
-- The project builds, and unit tests and lint pass for the modules you touched.
+- The project builds, and unit tests, lint and `spotlessCheck` (if the project has it) pass for the modules you touched.
 
 ## How to do it
 
@@ -28,7 +28,7 @@ Turn the approved plan into working code that looks like the rest of the project
    4. Tick the step in the plan. If a check could not run, leave the step unticked and write down why.
 5. **Build the UI from `design.md`.** Use the named theme tokens, components and texts. Cover every state it lists, not only the happy path.
 6. **Write the UI and e2e tests.** If no device is connected, at least make sure they compile, and list everything that needs a device as "not run".
-7. **Check everything at the end.** Build the app, run unit tests and lint, then read your own diff, new files included. Remove leftovers: debug logs, unused code, TODOs, comments that repeat the code.
+7. **Format, then check everything at the end.** If the project uses Spotless, run `./gradlew spotlessApply` when the feature is complete and read what it changed. If it changed files outside the feature, tell the developer. Then build the app, run unit tests and lint, and read your own diff, new files included. Remove leftovers: debug logs, unused code, TODOs, comments that repeat the code.
 
 ## Running on another model
 
