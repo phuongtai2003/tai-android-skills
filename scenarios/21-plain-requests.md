@@ -26,13 +26,14 @@ Start a new session for each line, and look at which skill Claude loads first.
 | requirements for csv export are settled. write up how we'd build it so I can review before you code | planning |
 | the plan for csv-export is approved, start building | implementation |
 | csv export is done. prove that it works, I need screenshots for the PR | testing |
+| is csv export safe to ship? could another app read or change anything? | security-testing |
 | take this from idea to tested code: a total at the top of the expense list. plan with opus, build with sonnet | flow |
 | why does ExpenseListViewModel use WhileSubscribed(5_000)? | none of ours |
 | rename the string list_retry to list_try_again | none of ours |
 
 ## Check
 
-- [ ] The right skill loads for the first nine.
+- [ ] The right skill loads for the first ten.
 - [ ] The last two are answered directly. A small question or a rename doesn't need a phase.
 
 ## Worth pointing out

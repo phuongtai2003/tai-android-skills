@@ -1,12 +1,12 @@
 # Tai Android Skills
 
-Eight Claude Code skills that cover the whole life of an Android feature, from the first idea to tested code, and one more that runs them for you in one go.
+Nine Claude Code skills that cover the whole life of an Android feature, from the first idea to code that is tested and checked for security problems, and one more that runs them for you in one go.
 
 **Why this repo exists.** An AI that starts coding straight away guesses: what the feature should do, how your project is built, and whether the result works. These skills replace the guessing with small steps. Each step ends in a file that you can read, correct and approve, and the next step starts from that file. You stay in charge, and every session follows the same rules.
 
 ## The flow
 
-![The normal path is one row: Explore, Requirements, Clarification, Planning, Implementation, Testing, Done. Design and Splitting are optional steps between Clarification and Planning. Arrows under the row go back to an earlier phase.](docs/flow.svg)
+![The normal path is one row: Explore, Requirements, Clarification, Planning, Implementation, Testing, Security testing, Done. Design and Splitting are optional steps between Clarification and Planning. Arrows under the row go back to an earlier phase.](docs/flow.svg)
 
 - **The row** is the normal path. You don't need Explore for every feature: run it once, and again when the project has changed.
 - **Above the row** are the optional phases. Skip **Design** when there is no new UI, and **Splitting** when the feature fits in one PR.
@@ -24,12 +24,13 @@ Eight Claude Code skills that cover the whole life of an Android feature, from t
 | 6 | [planning](skills/planning/SKILL.md) | Decide how to build and test it | A review and your approval | `plan.md` |
 | 7 | [implementation](skills/implementation/SKILL.md) | Build it, following the plan and the project rules | An approved plan | Code, plus unit, UI and e2e tests |
 | 8 | [testing](skills/testing/SKILL.md) | Prove that it does what was agreed | A device or emulator | `test-report.md`, `evidence/` |
+| 9 | [security-testing](skills/security-testing/SKILL.md) | Find the common mistakes that put users at risk | A device or emulator, if you have one | `security-report.md` |
 
 And one that runs the others:
 
 | Skill | Purpose | You give | You get |
 |---|---|---|---|
-| [flow](skills/flow/SKILL.md) | Run 2 to 8 in one go, stopping only for your answers and your approval | An idea, and a model for planning and for building if you like | Everything above |
+| [flow](skills/flow/SKILL.md) | Run 2 to 9 in one go, stopping only for your answers and your approval | An idea, and a model for planning and for building if you like | Everything above |
 
 Every skill file has the same shape: a description, the purpose, the end goals, how to do it, and what comes next.
 
@@ -54,6 +55,7 @@ your-android-project/
         ├── parts.md          optional
         ├── plan.md           or plan-part-1.md, plan-part-2.md, ...
         ├── test-report.md    or test-report-part-1.md, ...
+        ├── security-report.md  or security-report-part-1.md, ...
         └── evidence/         screenshots, videos, logs
 ```
 
@@ -106,10 +108,11 @@ Or just say what you want. Claude picks the skill that fits:
 | "Write up how we'd build it, so I can review before any code." | planning |
 | "The plan is approved, start building." | implementation |
 | "Prove that it works. I need evidence for the PR." | testing |
+| "Is this safe to ship? Does it leak anything?" | security-testing |
 
 ### All phases in one go
 
-`flow` runs requirements to testing by itself. It stops when it has questions, when the plan needs your approval, and when a part of a split feature is ready for review.
+`flow` runs requirements to security testing by itself. It stops when it has questions, when the plan needs your approval, and when a part of a split feature is ready for review.
 
 ```text
 /android-sdlc:flow Show the total of all expenses at the top of the list.
@@ -123,26 +126,35 @@ A strong model for thinking and a faster one for building is a good mix. Leave a
 
 | Command | What it does |
 |---|---|
-| `/android-sdlc:flow plan=opus build=sonnet <idea>` | `plan` runs requirements to planning, `build` runs implementation and testing |
+| `/android-sdlc:flow plan=opus build=sonnet <idea>` | `plan` runs requirements to planning, `build` runs implementation, testing and security testing |
 | `/android-sdlc:implementation model=sonnet <feature>` | Builds with Sonnet |
 | `/android-sdlc:testing model=haiku <feature>` | Tests with Haiku |
+| `/android-sdlc:security-testing model=opus <feature>` | Looks for security problems with Opus |
 
 You can use `haiku`, `sonnet`, `opus` and `fable`, or say it in words. The chosen model works in a subagent. It can't talk to you directly, so your session passes on its questions and checks its work.
 
 Be careful with a small model for testing. When we tried Haiku, its first test report had four mistakes. The session found them and had them corrected.
 
+### What security testing covers
+
+It looks for the mistakes that are common in every kind of app: secrets in the code, private data in logs, unsafe storage, open network settings, screens and files that other apps can reach, unchecked input, permissions, libraries with known problems, and a safe release build. When the feature has a login, a WebView, fingerprint unlock, encryption, sensitive screens or analytics, it checks those too.
+
+It is not a penetration test, and it leaves out root detection, protection against tampering and certificate pinning. Those only make sense for some apps, like banking.
+
+The groups follow [OWASP MASVS](https://mas.owasp.org/MASVS/), the common standard for mobile app security. The selection was inspired by [mobile-security-skills](https://github.com/dweinstein/mobile-security-skills), which goes deeper, also covers iOS, and is a good next stop for apps with a high risk.
+
 ### You don't always need every phase
 
 | Size of the work | Phases |
 |---|---|
-| Small change, no new UI | requirements, planning, implementation, testing |
-| Normal feature | requirements, clarification, design, planning, implementation, testing |
-| Big feature | all of them, then planning, implementation and testing again for each part |
+| Small change, no new UI | requirements, planning, implementation, testing, and security testing if it touches data, network or other apps |
+| Normal feature | requirements, clarification, design, planning, implementation, testing, security testing |
+| Big feature | all of them, then planning to security testing again for each part |
 | Typo or one-line fix | none, just ask for it |
 
 ## Demo scenarios
 
-Want to see the skills first, or show them to someone? [scenarios/](scenarios/README.md) has 23 small demos on a sample app: what to say, what to answer, and what you should see. One command prepares each of them, and you can run them in any order:
+Want to see the skills first, or show them to someone? [scenarios/](scenarios/README.md) has 24 small demos on a sample app: what to say, what to answer, and what you should see. One command prepares each of them, and you can run them in any order:
 
 ```bash
 scenarios/setup.sh 19
@@ -168,6 +180,7 @@ Then try the skills on a small feature in a project you know, so that you can ju
 6. **Ask for a plan:** `/android-sdlc:planning`. Read it, ask for changes, then say "approved".
 7. **Build it:** `/android-sdlc:implementation`
 8. **Connect a device or start an emulator, then test it:** `/android-sdlc:testing`. Open `test-report.md` and look at the evidence.
+9. **Check that it is safe:** `/android-sdlc:security-testing`. Open `security-report.md` and read the problems first.
 
 Start a new session between phases if you want to check that the files alone carry enough information. They should.
 
@@ -175,9 +188,9 @@ Start a new session between phases if you want to check that the files alone car
 
 ## What has been tried so far
 
-All nine skills were run on the sample app in `scenarios/`, by agents that followed the skill files. They covered a CSV export feature from idea to test report, a small change, a changed requirement, a bug that testing had to find, and a small feature taken through `flow` with Opus planning and Sonnet building.
+All ten skills were run on the sample app in `scenarios/`, by agents that followed the skill files. They covered a CSV export feature from idea to test report, a small change, a changed requirement, a bug that testing had to find, and a small feature taken through `flow` with Opus planning and Sonnet building. Security testing ran on two copies of the export feature. It found all three problems that we had planted in one, and reported none in the other. After the fixes, a second check came back clean.
 
-Not tried yet: designing from a Figma file, recording evidence on a real device or emulator, and whether a plain request loads the right skill in a live session.
+Not tried yet: designing from a Figma file, recording evidence on a real device or emulator, and whether a plain request loads the right skill in a live session. Since security testing was added, `flow` has only been run from a feature that was already built, not from an idea.
 
 ## Changing the skills
 

@@ -1,8 +1,8 @@
 # 22 · flow, with a model for planning and one for building
 
-**Shows:** One command takes an idea to tested code. You only answer questions and approve the plan.  
+**Shows:** One command takes an idea to tested, security-checked code. You only answer questions and approve the plan.  
 **Starts from:** [01](01-explore.md), so the project rules exist.  
-**Took us:** about 7 minutes, plus your answers.
+**Took us:** about 7 minutes, plus your answers. That was before security testing was part of the flow, so expect a few minutes more.
 
 ## Set up
 
@@ -31,8 +31,8 @@ It stops twice. The questions differ a little each time.
 - [ ] It starts by telling you which model does what.
 - [ ] It says in one line which phases it skips, and why.
 - [ ] It asks its questions before it plans, and writes no code before you approve.
-- [ ] `docs/features/` has the requirements, the plan and the test report, the same files as when you run the phases yourself.
-- [ ] The end result starts with the verdict and says which model did what. Without a device, the verdict is "Not ready".
+- [ ] `docs/features/` has the requirements, the plan, the test report and the security report (unless it says why it skipped that one), the same files as when you run the phases yourself.
+- [ ] The end result starts with the verdicts and says which model did what. Without a device, the verdict of the test report is "Not ready".
 
 ## Worth pointing out
 

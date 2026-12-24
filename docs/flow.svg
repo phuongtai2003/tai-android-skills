@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1206 396" role="img" aria-labelledby="title desc">
-  <title id="title">The flow of the eight skills</title>
-  <desc id="desc">One row: Explore, Requirements, Clarification, Planning, Implementation, Testing, Done. Design and Splitting are optional and sit above the row, between Clarification and Planning. Arrows below the row go back to an earlier phase.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1226 440" role="img" aria-labelledby="title desc">
+  <title id="title">The flow of the nine phases</title>
+  <desc id="desc">One row: Explore, Requirements, Clarification, Planning, Implementation, Testing, Security testing, Done. Design and Splitting are optional and sit above the row, between Clarification and Planning. Arrows below the row go back to an earlier phase.</desc>
   <style>
     text { font-family: Helvetica, Arial, sans-serif; text-anchor: middle }
     .name { font-size: 17px; font-weight: 700; fill: #fff }
@@ -20,96 +20,110 @@
     <marker id="a-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#be185d"/></marker>
     <marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
     <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a21caf"/></marker>
   </defs>
 
   <!-- Light card, so the picture reads the same in light and dark mode -->
-  <rect x="1" y="1" width="1204" height="394" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1224" height="438" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Optional phases, above the row -->
-  <text x="336" y="57" class="gate" style="text-anchor:end">Optional</text>
-  <text x="336" y="76" style="text-anchor:end;font-size:13px;fill:#475569">take one, both or none</text>
-  <path class="detour" d="M429 146V104" stroke="#be185d" marker-end="url(#a-pink)"/>
-  <path class="detour" d="M498 64H552" stroke="#be185d" marker-end="url(#a-pink)"/>
-  <path class="detour" d="M627 98V142" stroke="#be185d" marker-end="url(#a-pink)"/>
+  <text x="292" y="57" class="gate" style="text-anchor:end">Optional</text>
+  <text x="292" y="76" style="text-anchor:end;font-size:13px;fill:#475569">take one, both or none</text>
+  <path class="detour" d="M380 146V104" stroke="#be185d" marker-end="url(#a-pink)"/>
+  <path class="detour" d="M444 64H486" stroke="#be185d" marker-end="url(#a-pink)"/>
+  <path class="detour" d="M556 98V142" stroke="#be185d" marker-end="url(#a-pink)"/>
   <g fill="#fdf2f8" stroke="#be185d" stroke-width="2.5" stroke-dasharray="6 5">
-    <rect x="360" y="30" width="138" height="68" rx="12"/>
-    <rect x="558" y="30" width="138" height="68" rx="12"/>
+    <rect x="316" y="30" width="128" height="68" rx="12"/>
+    <rect x="492" y="30" width="128" height="68" rx="12"/>
   </g>
-  <g fill="#9d174d">
-    <text x="429" y="60" class="name" style="fill:#9d174d">Design</text>
-    <text x="429" y="81" class="sub" style="fill:#9d174d">if the UI changes</text>
-    <text x="627" y="60" class="name" style="fill:#9d174d">Splitting</text>
-    <text x="627" y="81" class="sub" style="fill:#9d174d">if it is a big feature</text>
-  </g>
+  <text x="380" y="60" class="name" style="fill:#9d174d">Design</text><text x="380" y="81" class="sub" style="fill:#9d174d">if the UI changes</text>
+  <text x="556" y="60" class="name" style="fill:#9d174d">Splitting</text><text x="556" y="81" class="sub" style="fill:#9d174d">if it is a big feature</text>
 
   <!-- The row -->
-  <path class="next" d="M162 194H188"/>
-  <path class="next" d="M330 194H356"/>
-  <path class="next" d="M498 194H554"/>
-  <path class="next" d="M696 194H752"/>
-  <path class="next" d="M894 194H920"/>
-  <path class="next" d="M1062 194H1114"/>
-  <text x="525" y="170" class="gate">all</text><text x="525" y="185" class="gate">clear</text>
-  <text x="723" y="170" class="gate">you</text><text x="723" y="185" class="gate">approve</text>
-  <text x="1087" y="170" class="gate">all</text><text x="1087" y="185" class="gate">pass</text>
+  <path class="next" d="M144 194H163"/>
+  <path class="next" d="M294 194H313"/>
+  <path class="next" d="M444 194H489"/>
+  <path class="next" d="M620 194H675"/>
+  <path class="next" d="M806 194H825"/>
+  <path class="next" d="M956 194H975"/>
+  <path class="next" d="M1106 194H1147"/>
+  <text x="468" y="170" class="gate">all</text>
+  <text x="468" y="185" class="gate">clear</text>
+  <text x="649" y="170" class="gate">you</text>
+  <text x="649" y="185" class="gate">approve</text>
+  <text x="1128" y="170" class="gate">all</text>
+  <text x="1128" y="185" class="gate">pass</text>
 
-  <rect x="24" y="146" width="138" height="96" rx="12" fill="#0f766e"/>
-  <text x="93" y="182" class="name">Explore</text>
-  <text x="93" y="205" class="sub">learn the project,</text><text x="93" y="222" class="sub">write its rules</text>
+  <rect x="16" y="146" width="128" height="96" rx="12" fill="#0f766e"/>
+  <text x="80" y="182" class="name">Explore</text>
+  <text x="80" y="205" class="sub">learn the project,</text><text x="80" y="222" class="sub">write its rules</text>
 
-  <rect x="192" y="146" width="138" height="96" rx="12" fill="#1d4ed8"/>
-  <text x="261" y="182" class="name">Requirements</text>
-  <text x="261" y="205" class="sub">what to build,</text><text x="261" y="222" class="sub">is it possible?</text>
+  <rect x="166" y="146" width="128" height="96" rx="12" fill="#1d4ed8"/>
+  <text x="230" y="182" class="name">Requirements</text>
+  <text x="230" y="205" class="sub">what to build,</text><text x="230" y="222" class="sub">is it possible?</text>
 
-  <rect x="360" y="146" width="138" height="96" rx="12" fill="#6d28d9"/>
-  <text x="429" y="182" class="name">Clarification</text>
-  <text x="429" y="205" class="sub">find the holes,</text><text x="429" y="222" class="sub">ask you</text>
+  <rect x="316" y="146" width="128" height="96" rx="12" fill="#6d28d9"/>
+  <text x="380" y="182" class="name">Clarification</text>
+  <text x="380" y="205" class="sub">find the holes,</text><text x="380" y="222" class="sub">ask you</text>
 
-  <rect x="558" y="146" width="138" height="96" rx="12" fill="#b45309"/>
-  <text x="627" y="182" class="name">Planning</text>
-  <text x="627" y="205" class="sub">steps, diagrams,</text><text x="627" y="222" class="sub">test cases</text>
+  <rect x="492" y="146" width="128" height="96" rx="12" fill="#b45309"/>
+  <text x="556" y="182" class="name">Planning</text>
+  <text x="556" y="205" class="sub">steps, diagrams,</text><text x="556" y="222" class="sub">test cases</text>
 
-  <rect x="756" y="146" width="138" height="96" rx="12" fill="#15803d"/>
-  <text x="825" y="182" class="name" style="font-size:16px">Implementation</text>
-  <text x="825" y="205" class="sub">code and tests,</text><text x="825" y="222" class="sub">step by step</text>
+  <rect x="678" y="146" width="128" height="96" rx="12" fill="#15803d"/>
+  <text x="742" y="182" class="name" style="font-size:15.5px">Implementation</text>
+  <text x="742" y="205" class="sub">code and tests,</text><text x="742" y="222" class="sub">step by step</text>
 
-  <rect x="924" y="146" width="138" height="96" rx="12" fill="#b91c1c"/>
-  <text x="993" y="182" class="name">Testing</text>
-  <text x="993" y="205" class="sub">run it, record it,</text><text x="993" y="222" class="sub">report</text>
+  <rect x="828" y="146" width="128" height="96" rx="12" fill="#b91c1c"/>
+  <text x="892" y="182" class="name">Testing</text>
+  <text x="892" y="205" class="sub">run it, record it,</text><text x="892" y="222" class="sub">report</text>
 
-  <rect x="1118" y="162" width="66" height="64" rx="32" fill="#1e293b"/>
-  <text x="1151" y="200" class="name">Done</text>
+  <rect x="978" y="146" width="128" height="96" rx="12" fill="#a21caf"/>
+  <text x="1042" y="182" class="name" style="font-size:15px">Security testing</text>
+  <text x="1042" y="205" class="sub">leaks, open doors,</text><text x="1042" y="222" class="sub">risky libraries</text>
+
+  <rect x="1150" y="164" width="60" height="60" rx="30" fill="#1e293b"/>
+  <text x="1180" y="199.5" class="name" style="font-size:16px">Done</text>
 
   <!-- Numbers, the same as in the table -->
   <g fill="#fff" stroke-width="2.5">
-    <circle cx="36" cy="148" r="12" stroke="#0f766e"/>
-    <circle cx="204" cy="148" r="12" stroke="#1d4ed8"/>
-    <circle cx="372" cy="148" r="12" stroke="#6d28d9"/>
-    <circle cx="372" cy="32" r="12" stroke="#be185d"/>
-    <circle cx="570" cy="32" r="12" stroke="#be185d"/>
-    <circle cx="570" cy="148" r="12" stroke="#b45309"/>
-    <circle cx="768" cy="148" r="12" stroke="#15803d"/>
-    <circle cx="936" cy="148" r="12" stroke="#b91c1c"/>
+    <circle cx="27" cy="148" r="12" stroke="#0f766e"/>
+    <circle cx="177" cy="148" r="12" stroke="#1d4ed8"/>
+    <circle cx="327" cy="148" r="12" stroke="#6d28d9"/>
+    <circle cx="327" cy="32" r="12" stroke="#be185d"/>
+    <circle cx="503" cy="32" r="12" stroke="#be185d"/>
+    <circle cx="503" cy="148" r="12" stroke="#b45309"/>
+    <circle cx="689" cy="148" r="12" stroke="#15803d"/>
+    <circle cx="839" cy="148" r="12" stroke="#b91c1c"/>
+    <circle cx="989" cy="148" r="12" stroke="#a21caf"/>
   </g>
   <g class="num" fill="#1e293b">
-    <text x="36" y="152.5">1</text><text x="204" y="152.5">2</text><text x="372" y="152.5">3</text>
-    <text x="372" y="36.5">4</text><text x="570" y="36.5">5</text>
-    <text x="570" y="152.5">6</text><text x="768" y="152.5">7</text><text x="936" y="152.5">8</text>
+    <text x="27" y="152.5">1</text>
+    <text x="177" y="152.5">2</text>
+    <text x="327" y="152.5">3</text>
+    <text x="327" y="36.5">4</text>
+    <text x="503" y="36.5">5</text>
+    <text x="503" y="152.5">6</text>
+    <text x="689" y="152.5">7</text>
+    <text x="839" y="152.5">8</text>
+    <text x="989" y="152.5">9</text>
   </g>
 
   <!-- Going back: a phase repeats itself -->
-  <path class="loop" d="M123 242V260Q123 270 113 270H73Q63 270 63 260V246" stroke="#0f766e" marker-end="url(#a-teal)"/>
-  <text x="93" y="290" class="back" fill="#0f766e">the project changed</text>
-  <path class="loop" d="M459 242V260Q459 270 449 270H409Q399 270 399 260V246" stroke="#6d28d9" marker-end="url(#a-violet)"/>
-  <text x="429" y="290" class="back" fill="#6d28d9">still unclear</text>
-  <path class="loop" d="M642 242V260Q642 270 632 270H592Q582 270 582 260V246" stroke="#b45309" marker-end="url(#a-orange)"/>
-  <text x="612" y="290" class="back" fill="#b45309">you want changes</text>
+  <path class="loop" d="M108 242V260Q108 270 98 270H62Q52 270 52 260V246" stroke="#0f766e" marker-end="url(#a-teal)"/>
+  <text x="84" y="290" class="back" fill="#0f766e">the project changed</text>
+  <path class="loop" d="M408 242V260Q408 270 398 270H362Q352 270 352 260V246" stroke="#6d28d9" marker-end="url(#a-violet)"/>
+  <text x="380" y="290" class="back" fill="#6d28d9">still unclear</text>
+  <path class="loop" d="M566 242V260Q566 270 556 270H520Q510 270 510 260V246" stroke="#b45309" marker-end="url(#a-orange)"/>
+  <text x="536" y="290" class="back" fill="#b45309">you want changes</text>
 
   <!-- Going back: to an earlier phase -->
-  <path class="loop" d="M993 242V260Q993 270 983 270H835Q825 270 825 260V246" stroke="#b91c1c" marker-end="url(#a-red)"/>
-  <text x="909" y="290" class="back" fill="#b91c1c">something failed</text>
-  <path class="loop" d="M1140 225V304Q1140 314 1130 314H692Q682 314 682 304V246" stroke="#b45309" marker-end="url(#a-orange)"/>
-  <text x="909" y="334" class="back" fill="#b45309">next part of a split feature</text>
-  <path class="loop" d="M1162 225V346Q1162 356 1152 356H271Q261 356 261 346V246" stroke="#1d4ed8" marker-end="url(#a-blue)"/>
-  <text x="711" y="376" class="back" fill="#1d4ed8">next feature, or a requirement changed</text>
+  <path class="loop" d="M892 242V260Q892 270 882 270H778Q768 270 768 260V246" stroke="#b91c1c" marker-end="url(#a-red)"/>
+  <text x="830" y="290" class="back" fill="#b91c1c">something failed</text>
+  <path class="loop" d="M1042 242V304Q1042 314 1032 314H726Q716 314 716 304V246" stroke="#a21caf" marker-end="url(#a-purple)"/>
+  <text x="899" y="334" class="back" fill="#a21caf">something is not safe</text>
+  <path class="loop" d="M1170 224V346Q1170 356 1160 356H614Q604 356 604 346V246" stroke="#b45309" marker-end="url(#a-orange)"/>
+  <text x="887" y="376" class="back" fill="#b45309">next part of a split feature</text>
+  <path class="loop" d="M1190 224V388Q1190 398 1180 398H240Q230 398 230 388V246" stroke="#1d4ed8" marker-end="url(#a-blue)"/>
+  <text x="710" y="418" class="back" fill="#1d4ed8">next feature, or a requirement changed</text>
 </svg>
