@@ -82,4 +82,4 @@ Date, commit, device and Android version, or "no device"
 
 ## When finished
 
-Show the developer the verdict, the criteria table and the key screenshots. If something failed, go back to `implementation`. If the feature was split and the part is ready, go on to `planning` for the next part.
+Show the developer the verdict, the criteria table and the key screenshots. If something failed, go back to `implementation`. Otherwise the next phase is `security-testing`.

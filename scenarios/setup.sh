@@ -34,6 +34,7 @@ case "$number" in
   13|16)          chain="$built" ;;
   14)             chain="$built 14-setup" ;;
   15|23)          chain="$built 14-setup 14" ;;
+  24)             chain="$built 24-setup" ;;
   17)             chain="$built 16" ;;
   18)             chain="01 09-setup 09" ;;
   20)             chain="01 20-setup" ;;

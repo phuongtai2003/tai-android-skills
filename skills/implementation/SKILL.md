@@ -1,6 +1,6 @@
 ---
 name: implementation
-description: Build an Android feature from its approved plan, step by step, following the project's conventions and writing unit, UI and end-to-end tests along the way. Use when a plan.md is approved and the developer says to start, continue or resume building, or asks to implement a specific part of a planned feature.
+description: Build an Android feature from its approved plan, step by step, following the project's conventions and writing unit, UI and end-to-end tests along the way. Use when a plan.md is approved and the developer says to start, continue or resume building, asks to implement a specific part of a planned feature, or wants the problems from a test report or security report fixed.
 argument-hint: "[model=<model>] [feature name, and part number if it was split]"
 ---
 
@@ -18,7 +18,7 @@ Turn the approved plan into working code that looks like the rest of the project
 
 ## How to do it
 
-1. **Check the plan.** Open `docs/features/<feature>/plan.md` (or `plan-part-<n>.md`). If it is not `Approved`, ask the developer to approve it first. If some steps are already ticked, continue from the first one that isn't. If there is a test report with failures, fix those first.
+1. **Check the plan.** Open `docs/features/<feature>/plan.md` (or `plan-part-<n>.md`). If it is not `Approved`, ask the developer to approve it first. If some steps are already ticked, continue from the first one that isn't. If the test report has failures or the security report has must-fix problems, fix those first.
 2. **Load the context.** The project rules, `requirements.md`, `design.md` if it exists, and the existing feature the plan says to copy.
 3. **Check the starting point.** Look at `git status` and run the build and unit tests once, so you know what was already broken before you started. Leave unrelated changes alone.
 4. **Do one step at a time.**

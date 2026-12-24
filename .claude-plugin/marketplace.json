@@ -6,7 +6,7 @@
     {
       "name": "android-sdlc",
       "source": "./",
-      "description": "Nine skills that take an Android feature from an idea to tested code."
+      "description": "Ten skills that take an Android feature from an idea to tested, security-checked code."
     }
   ]
 }
