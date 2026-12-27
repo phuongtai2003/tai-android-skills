@@ -127,11 +127,14 @@ A strong model for thinking and a faster one for building is a good mix. Leave a
 | Command | What it does |
 |---|---|
 | `/android-sdlc:flow plan=opus build=sonnet <idea>` | `plan` runs requirements to planning, `build` runs implementation, testing and security testing |
+| `/android-sdlc:flow plan=fable build=opus test=sonnet <idea>` | The same, with a model of its own for testing |
 | `/android-sdlc:implementation model=sonnet <feature>` | Builds with Sonnet |
 | `/android-sdlc:testing model=haiku <feature>` | Tests with Haiku |
 | `/android-sdlc:security-testing model=opus <feature>` | Looks for security problems with Opus |
 
-You can use `haiku`, `sonnet`, `opus` and `fable`, or say it in words. The chosen model works in a subagent. It can't talk to you directly, so your session passes on its questions and checks its work.
+You can use `haiku`, `sonnet`, `opus` and `fable`, or say it in words. The chosen model works in a subagent. It can't talk to you directly, so your session passes on its questions and checks its work. For building, testing and security testing there is an agent in [agents/](agents) with only the tools it needs.
+
+Your own session mostly passes work on and checks it, so it doesn't need the strongest model. Its model is the one you pay for the longest.
 
 Be careful with a small model for testing. When we tried Haiku, its first test report had four mistakes. The session found them and had them corrected.
 
@@ -190,13 +193,14 @@ Start a new session between phases if you want to check that the files alone car
 
 All ten skills were run on the sample app in `scenarios/`, by agents that followed the skill files. They covered a CSV export feature from idea to test report, a small change, a changed requirement, a bug that testing had to find, and a small feature taken through `flow` with Opus planning and Sonnet building. Security testing ran on two copies of the export feature. It found all three problems that we had planted in one, and reported none in the other. After the fixes, a second check came back clean.
 
-Not tried yet: designing from a Figma file, recording evidence on a real device or emulator, and whether a plain request loads the right skill in a live session. Since security testing was added, `flow` has only been run from a feature that was already built, not from an idea.
+Not tried yet: designing from a Figma file, recording evidence on a real device or emulator, and whether a plain request loads the right skill in a live session. Since security testing was added, `flow` has only been run from a feature that was already built, not from an idea. From version 0.5.0, only the `tester` agent has been run on a feature: on Sonnet it found the bug of scenario 14, and the session checked its report without running the tests again. The `builder` and `security-tester` agents, `test=` and the shorter plans have not been tried on a feature yet.
 
 ## Changing the skills
 
 ```
 .claude-plugin/     plugin and marketplace info
 skills/<name>/      one folder per skill, with one SKILL.md in it
+agents/             the agents that build and test on another model
 scenarios/          demos on a sample app
 docs/flow.svg       the picture at the top, plain text that you can edit
 ```

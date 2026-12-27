@@ -18,7 +18,7 @@ Find the common mistakes that put users at risk, before someone else does.
 
 ## How to do it
 
-1. **Set the scope.** For a feature: its code, resources, manifest and Gradle changes, new files included, plus the existing code it passes data to. Check the whole app only when asked. Look for anything the requirements and the plan don't mention, like a new receiver or permission. Nobody agreed to it, so ask about it.
+1. **Set the scope.** Start from `git diff --stat` against the branch the feature will be merged into, and read the diff file by file instead of all at once. For a feature: its code, resources, manifest and Gradle changes, new files included, plus the existing code it passes data to. Check the whole app only when asked. Look for anything the requirements and the plan don't mention, like a new receiver or permission. Nobody agreed to it, so ask about it. From the documents you need the criteria and steps of the plan, `Constraints` in `requirements.md`, and what the security reports of earlier parts leave for this one. Read those sections, not the whole files.
 2. **Know what needs protecting.** Write down which private data the feature handles (personal details, money, health, passwords, tokens), and where that data comes in, is kept, and goes out. This decides how serious a problem is.
 3. **Let the tools look first.** Run release lint and read its `Security` findings. Read the merged manifest, because libraries add their own permissions and components. Look up the libraries this feature added or updated, or all of them for the whole app.
 4. **Go through the checks below.** Read the code behind every hit. A match in a search is a lead, not a problem.
@@ -77,7 +77,9 @@ If the project has its own scanner, for libraries or for secrets, use that too. 
 
 The developer can add `model=<name>` (`haiku`, `sonnet`, `opus` or `fable`) or say it in words. Without it, do the work here, with the model of this session.
 
-With a model, start a subagent on it. (If you are that subagent, skip this section.) Give it the feature, this skill and the developer's own words, and tell it to do the work itself. It can't talk to the developer, so it has to end with its questions instead of guessing. Ask them yourself, and send the answers to the same subagent. When it is done, open the code behind every problem and every PASS that matters, and check that the report is right. Send mistakes back to the same subagent, and report only what you checked. If the model is not available, say so and ask. Don't quietly use another one.
+With a model, start the agent `android-sdlc:security-tester` on it. (If you are that agent, skip this section.) Give it the project folder, the path of the plan, the branch to compare with and the developer's own words. Give paths instead of retelling the files. It ends with its questions when it has any. Ask them yourself, and send the answers to the same agent. If the model is not available, say so and ask. Don't quietly use another one.
+
+When it is done, open the code behind every problem and every PASS that matters, and check that the report is right. Send mistakes back to the same agent, and report only what you checked.
 
 ## Rules
 

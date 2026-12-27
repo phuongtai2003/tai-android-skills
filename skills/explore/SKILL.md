@@ -41,7 +41,7 @@ For an empty project there is nothing to trace. Ask for preferences and write th
 - **Easy to check, with an example file.**
   - Good: "Each ViewModel exposes one `StateFlow<XxxUiState>`. Example: `feature/login/LoginViewModel.kt`."
   - Bad: "Follow clean architecture."
-- **Worth its space.** `conventions.md` is loaded in every session, so keep it under 100 lines. Leave out anything a good Android developer would do anyway.
+- **Worth its space.** `conventions.md` is loaded in every session and by every agent, so keep it under 100 lines. Leave out anything a good Android developer would do anyway. Rules that matter only for some files, like how to run each end-to-end flow, go in their own file in `.claude/rules/` with `paths:` at the top. That file loads only when one of those files is read.
 - **True today.** Describe what the code does. If an old pattern is being replaced, name both: which one to use and which one to avoid.
 
 ## Output
