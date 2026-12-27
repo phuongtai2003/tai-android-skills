@@ -1,7 +1,7 @@
 ---
 name: flow
 description: Take an Android feature all the way from an idea to tested code by running the other phases in order (requirements, clarification, design, splitting, planning, implementation, testing, security testing), stopping only for the developer's answers and approval. Use when the developer wants the whole flow in one go, asks to take a feature from start to finish or through all remaining phases, or wants one model to plan and another to build and test.
-argument-hint: "[plan=<model>] [build=<model>] <idea, ticket or feature name>"
+argument-hint: "[plan=<model>] [build=<model>] [test=<model>] <idea, ticket or feature name>"
 ---
 
 # Flow
@@ -21,9 +21,10 @@ Run a whole feature in one go. The developer answers questions, approves the pla
 | Input | Phases it runs |
 |---|---|
 | `plan=<model>` | requirements, clarification, design, splitting, planning |
-| `build=<model>` | implementation, testing, security testing |
+| `build=<model>` | implementation, security testing, and testing when `test` is not given |
+| `test=<model>` | testing |
 
-The names are `haiku`, `sonnet`, `opus` and `fable`. The developer can also say it in words, like "plan with opus, build with sonnet". When a model is not given, run those phases right here, with the model of this session.
+The names are `haiku`, `sonnet`, `opus` and `fable`. The developer can also say it in words, like "plan with fable, build with opus, test with sonnet". When a model is not given, run those phases right here, with the model of this session.
 
 If a model is not available, say so and ask. Don't quietly use another one.
 
@@ -57,9 +58,19 @@ If a model is not available, say so and ask. Don't quietly use another one.
 
 Do this only when the developer gave a model for the phase.
 
-1. **Start a new subagent with that model** for each phase. The files carry what it needs, and a fresh tester has no reason to trust the builder. Give it the project folder, the feature, the skill to load, and the developer's own words and answers. Tell it to do the work itself, on the model it already has.
-2. **Pass its questions on.** A subagent can't talk to the developer. Tell it not to guess or approve anything, but to end with its questions. Ask them yourself, then send the answers to the same subagent.
-3. **Check what comes back.** Read the file it wrote. After implementation, look at the diff and run the unit tests with `--rerun`. After testing and security testing, compare the report with the evidence and the code. Send mistakes back to the same subagent. A report is not proof.
+1. **Start a new agent with that model** for each phase. The files carry what it needs, and a fresh tester has no reason to trust the builder.
+
+   | Phase | Agent |
+   |---|---|
+   | implementation | `android-sdlc:builder`, one for each pull request of the plan |
+   | testing | `android-sdlc:tester` |
+   | security testing | `android-sdlc:security-tester` |
+   | the phases of `plan` | a general agent |
+
+   The first three know their skill and have only the tools they need, so they start with a much smaller context than a general agent.
+2. **Keep the brief short.** Give the project folder, the path of the plan or the feature, what part of it is theirs, and the developer's own words and answers. Point to files instead of retelling them. Tell a general agent also which skill to load, and to do the work itself, on the model it already has.
+3. **Pass its questions on.** An agent can't talk to the developer. It must not guess or approve anything, but end with its questions. Ask them yourself, then send the answers to the same agent.
+4. **Check what comes back, without doing it again.** A report is not proof, but a second full read costs as much as the work. The section "Running on another model" of each skill says what to check. After planning, read the plan. Send mistakes back to the same agent.
 
 ## When finished
 

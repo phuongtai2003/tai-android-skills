@@ -17,7 +17,7 @@ Show the developer, with evidence, whether the feature does what was agreed.
 
 ## How to do it
 
-1. **List what to prove.** Take the acceptance criteria from `requirements.md` and the test cases from the plan. For a split feature, take only the criteria this part completes.
+1. **List what to prove.** Take the criteria and the test cases from the plan, which holds the text of both. For a split feature, that is only what this part completes. An older plan has no `## Criteria` section. Then read the criteria it names in `requirements.md`, and only those.
 2. **Find a device.** Run `adb devices`. If there is none, start an emulator if one exists, or ask the developer to connect a device. If there is still none, run everything that doesn't need one, check that the UI tests compile, and carry on. On a personal phone, ask before you run anything: UI tests reinstall the app and erase its data.
 3. **Run the unit tests** for the modules that changed, with `--rerun` so that Gradle really runs them, and `--continue` so that one failure doesn't hide the rest. `UP-TO-DATE` or `FROM-CACHE` means that nothing ran. Save the output as evidence.
 4. **Run the UI and e2e tests** on the device.
@@ -36,7 +36,9 @@ Show the developer, with evidence, whether the feature does what was agreed.
 
 The developer can add `model=<name>` (`haiku`, `sonnet`, `opus` or `fable`) or say it in words. Without it, do the work here, with the model of this session.
 
-With a model, start a subagent on it. (If you are that subagent, skip this section.) Give it the feature, this skill and the developer's own words, and tell it to do the work itself. It can't talk to the developer, so it has to end with its questions instead of guessing. Ask them yourself, and send the answers to the same subagent. When it is done, open the evidence yourself and check what the report says against it and the code. Smaller models get details wrong. Send mistakes back to the same subagent, and report only what you checked. If the model is not available, say so and ask. Don't quietly use another one.
+With a model, start the agent `android-sdlc:tester` on it. (If you are that agent, skip this section.) Give it the project folder, the path of the plan and the developer's own words. Give paths instead of retelling the files. It ends with its questions when it has any. Ask them yourself, and send the answers to the same agent. If the model is not available, say so and ask. Don't quietly use another one.
+
+When it is done, open the evidence yourself and check what the report says against it: every number, every screenshot behind a PASS, and the code behind every FAIL. Smaller models get details wrong. Don't run the tests again. Send mistakes back to the same agent, and report only what you checked.
 
 ## Recording evidence
 
