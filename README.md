@@ -193,7 +193,7 @@ Start a new session between phases if you want to check that the files alone car
 
 All ten skills were run on the sample app in `scenarios/`, by agents that followed the skill files. They covered a CSV export feature from idea to test report, a small change, a changed requirement, a bug that testing had to find, and a small feature taken through `flow` with Opus planning and Sonnet building. Security testing ran on two copies of the export feature. It found all three problems that we had planted in one, and reported none in the other. After the fixes, a second check came back clean.
 
-Not tried yet: designing from a Figma file, recording evidence on a real device or emulator, and whether a plain request loads the right skill in a live session. Since security testing was added, `flow` has only been run from a feature that was already built, not from an idea. The three agents, `test=` and the shorter reading and checking of version 0.5.0 have not been run on a feature yet.
+Not tried yet: designing from a Figma file, recording evidence on a real device or emulator, and whether a plain request loads the right skill in a live session. Since security testing was added, `flow` has only been run from a feature that was already built, not from an idea. From version 0.5.0, only the `tester` agent has been run on a feature: on Sonnet it found the bug of scenario 14, and the session checked its report without running the tests again. The `builder` and `security-tester` agents, `test=` and the shorter plans have not been tried on a feature yet.
 
 ## Changing the skills
 
