@@ -1,67 +1,49 @@
 ---
 name: implementation
-description: Build an Android feature from its approved plan, step by step, following the project's conventions and writing unit, UI and end-to-end tests along the way. Use when a plan.md is approved and the developer says to start, continue or resume building, asks to implement a specific part of a planned feature, or wants the problems from a test report or security report fixed.
+description: Build an Android feature from its approved plan, step by step, with tests. Use when a plan is approved and the developer says to start, continue or resume, or wants the problems from a review, test or security report fixed. Not for a feature without a plan, or a bug whose cause nobody knows.
 argument-hint: "[model=<model>] [feature name, and part number if it was split]"
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # Implementation
 
-## Purpose
-
 Turn the approved plan into working code that looks like the rest of the project.
 
-## End goals
+## Objective
 
-- Every step in the plan is done and ticked.
-- Unit, UI and e2e tests from the plan are written.
-- The project builds, and unit tests, lint and `spotlessCheck` (if the project has it) pass for the modules you touched.
+Every step of the plan is done and ticked, its tests are written, and build, unit tests and lint pass for the modules you touched.
 
-## How to do it
+## Prerequisites
 
-1. **Check the plan.** Open `docs/features/<feature>/plan.md` (or `plan-part-<n>.md`). If it is not `Approved`, ask the developer to approve it first. If some steps are already ticked, continue from the first one that isn't. If the test report has failures or the security report has must-fix problems, fix those first.
-2. **Load the context, and no more than that.** The plan holds the criteria and the facts that its steps need, so start there. If the plan has pull requests and you build one of them, read the sections above `## Steps` and your own pull request. Open `requirements.md` and `design.md` only for something the plan leaves out or points to: find the heading with `grep -n '^#'` and read that section. An older plan has no `## Criteria` section. Then take the criteria it names from `requirements.md`. Last, read the existing feature the plan says to copy.
-3. **Check the starting point.** Look at `git status` and run the build and unit tests once, so you know what was already broken before you started. Leave unrelated changes alone.
-4. **Do one step at a time.**
-   1. Write the test for the behavior, run it and see it fail for the right reason. For new code, add an empty version first, so that the test fails on the result and not on compiling. A test that you never saw fail may be testing nothing.
-   2. Write the smallest code that makes it pass.
-   3. Run the step's check.
-   4. Tick the step in the plan. If a check could not run, leave the step unticked and write down why.
-5. **Build the UI from `design.md`.** Use the named theme tokens, components and texts. Cover every state it lists, not only the happy path.
-6. **Write the UI and e2e tests.** If no device is connected, at least make sure they compile, and list everything that needs a device as "not run".
-7. **Format, then check everything at the end.** If the project uses Spotless, run `./gradlew spotlessApply` when the feature is complete and read what it changed. If it changed files outside the feature, tell the developer. Then build the app, run unit tests and lint, and read your own diff, new files included. Remove leftovers: debug logs, unused code, TODOs, comments that repeat the code.
+- **An approved plan:** `docs/features/<feature>/plan.md` (or `plan-part-<n>.md`). If it is not `Approved`, ask for that first. For a bug fix or refactoring from `flow`, the brief takes its place.
+- **Only if the developer named a model** (`model=<name>`, or in words), run this in the agent `android-sdlc:builder`, as in [running-a-phase-in-an-agent.md](../flow/references/running-a-phase-in-an-agent.md). Otherwise, or if you are that agent, do the work right here and don't ask for a model.
 
-## Running on another model
+## Step 1: Find where to start
 
-The developer can add `model=<name>` (`haiku`, `sonnet`, `opus` or `fable`) or say it in words. Without it, do the work here, with the model of this session.
+Problems from a review, test report or security report come first. Otherwise start at the first step without a tick. Read the plan and the feature it says to copy, and other documents only when the plan points to them. Run the build and unit tests once, so that you know what was already broken.
 
-With a model, start the agent `android-sdlc:builder` on it. (If you are that agent, skip this section.) Give it the project folder, the path of the plan, which pull request or steps are its own, and the developer's own words. Give paths instead of retelling the files. It ends with its questions when it has any. Ask them yourself, and send the answers to the same agent. If the model is not available, say so and ask. Don't quietly use another one.
+## Step 2: Do one step at a time
 
-When it is done, check its work without doing it again:
+1. **Write the test and see it fail** for the right reason. Take the expected value from the criterion, not from the code.
+2. **Write the smallest code that makes it pass,** clean and in the right place: follow [references/clean-code.md](references/clean-code.md) and [references/organizing-files.md](references/organizing-files.md).
+3. **Run the step's check, then tick the step.** Check only the module you changed, not the whole project. If the check could not run, leave it unticked and write down why.
 
-- Compare `git diff --stat` with the files the plan names.
-- Read the test results Gradle wrote (`build/test-results/`) and compare their numbers with its report.
-- Read the parts of the diff where a mistake costs the most: stored data, security, money, deletes, and everything that differs from the plan.
-- Run the unit tests yourself only when `testing` does not come next, with `--rerun` right after the test task so that Gradle really runs them. `testing` runs them again anyway.
+## Step 3: Write the UI and e2e tests
 
-Send mistakes back to the same agent, and report only what you checked.
+Make sure they compile, and list them as "not run". `testing` runs them once, for the whole feature. If a step can't be built without a device, use only one that you started yourself or that the developer named.
 
-## When the plan is wrong
+## Step 4: Check once at the end
 
-Plans meet reality, so this will happen.
+After your last step, format the code the way the project does, build the app, run unit tests and lint of the modules you touched, and read your own diff against `clean-code.md`. Remove leftovers. Leave the release build and the rest of the project to the later phases, and never use `--rerun-tasks`, because it builds everything again.
 
-- **Small difference** (another file, a better name, a small gap, a project rule that can't work here): do the sensible thing and note it under "Changes to the plan" in the plan file.
-- **Big difference** (a new library, another architecture, a criterion that can't be met): stop, explain what you found, and agree on a new plan before going on.
+## Constraints
 
-## Rules
+- **Follow the project:** `preferences.md`, then `conventions.md`, then the closest code, then your own taste.
+- **When the plan is wrong:** note a small difference in the plan under "Changes to the plan". For a big one, like a new library or a criterion that can't be met, stop and agree on a new plan.
+- **Fix causes, not symptoms.** After two failed fixes, test what both took for granted before you try a third.
+- **Keep tests honest.** Never delete, skip or weaken one to get it green.
+- **Stay in scope.** Mention other problems instead of fixing them.
+- **Protect user data.** None in logs, analytics or test files.
+- **Leave git to the developer.**
 
-- **Follow the project first.** `preferences.md`, then `conventions.md`, then the closest existing code, then your own taste.
-- **Fix causes, not symptoms.** No `!!` to silence a crash, no empty `catch`, no `delay()` to hide a race.
-- **Keep tests honest.** Don't delete, skip or weaken a test to get it green. If a test is wrong, fix it and say why.
-- **Keep the rules true.** If something in `conventions.md` turns out to be wrong or outdated, like a command marked "not verified" that works, correct it. Every later session trusts that file.
-- **Stay in scope.** Mention other problems you notice instead of fixing them here.
-- **Protect user data.** No personal data, tokens or money details in logs, analytics or test files.
-- **Leave git to the developer.** Commit, push or open a PR only when asked.
-
-## When finished
-
-Report what was built, what differs from the plan, and which checks passed, failed or did not run. If the feature was split, update the part's status in `parts.md`. The next phase is `testing`.
+**Reply:** what was built, what differs from the plan, and which checks passed, failed or did not run. If the feature was split, update the part's status in `parts.md`. The next phase is `review` if the change is risky (stored data, money, sign-in, background work, shared code), otherwise `testing`.

@@ -1,77 +1,51 @@
 ---
 name: flow
-description: Take an Android feature all the way from an idea to tested code by running the other phases in order (requirements, clarification, design, splitting, planning, implementation, testing, security testing), stopping only for the developer's answers and approval. Use when the developer wants the whole flow in one go, asks to take a feature from start to finish or through all remaining phases, or wants one model to plan and another to build and test.
-argument-hint: "[plan=<model>] [build=<model>] [test=<model>] <idea, ticket or feature name>"
+description: Take Android work from the request to a proven result, stopping only for the developer's answers and approval. Use to find and fix a bug, to move, migrate or clean up code without changing what it does, to take a feature from idea to tested code, or to plan with one model and build with another. Not for questions or one-line changes.
+argument-hint: "[plan=<model>] [build=<model>] [test=<model>] <idea, ticket, bug report, refactoring or feature name>"
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # Flow
 
-## Purpose
+Take one piece of work from the request to a proven result. The developer answers questions and approves. Everything in between runs by itself.
 
-Run a whole feature in one go. The developer answers questions, approves the plan and reads the result. Everything in between runs by itself.
+## Objective
 
-## End goals
+Every step of the playbook is done, or skipped with a reason, and every claim in the final report has proof.
 
-- Every phase that ran left its usual files in `docs/features/<feature>/`.
-- The developer answered the open questions and approved the plan.
-- The test report has a result for every acceptance criterion, and the security report has no open must-fix problem.
+## Step 1: Pick a playbook
 
-## Models
-
-| Input | Phases it runs |
+| The developer wants | Follow |
 |---|---|
-| `plan=<model>` | requirements, clarification, design, splitting, planning |
-| `build=<model>` | implementation, security testing, and testing when `test` is not given |
+| New or changed behavior, or to finish a feature that is halfway | [playbooks/feature.md](playbooks/feature.md) |
+| Something fixed that should work and doesn't | [playbooks/bug-fix.md](playbooks/bug-fix.md) |
+| The same behavior, in better code | [playbooks/refactoring.md](playbooks/refactoring.md) |
+
+Read only that one. If a request mixes two kinds, do them one after the other. A question or a one-line change needs no playbook.
+
+## Step 2: Choose the models
+
+| Input | What it runs |
+|---|---|
+| `plan=<model>` | requirements, clarification, design, splitting, planning, review |
+| `build=<model>` | implementation, bug fixes, refactoring, security testing, and testing without `test` |
 | `test=<model>` | testing |
 
-The names are `haiku`, `sonnet`, `opus` and `fable`. The developer can also say it in words, like "plan with fable, build with opus, test with sonnet". When a model is not given, run those phases right here, with the model of this session.
+Without a choice, use the `Models:` line in `.claude/rules/preferences.md` or `CLAUDE.local.md`. Without that, work right here.
 
-If a model is not available, say so and ask. Don't quietly use another one.
+For a phase with a chosen model, and always for review, follow [references/running-a-phase-in-an-agent.md](references/running-a-phase-in-an-agent.md).
 
-## How to do it
+## Step 3: Work through the playbook
 
-1. **Read the input.** Take out the models. The rest is the idea or the name of a feature. Tell the developer in one line which model does what.
-2. **Find the starting point.** Look in `docs/features/<feature>/` and start at the first line that fits. If the project has no `.claude/rules/conventions.md`, ask whether to run `explore` first.
+Say in one or two lines what you understood: the goal, the playbook, and which model does what. Then make a task list with one task for each step, in the playbook's order, before you change anything. Some steps prove nothing when they come late.
 
-   | What you find | Start with |
-   |---|---|
-   | No `requirements.md` | requirements |
-   | Requirements are still `Draft` | clarification |
-   | No plan, or it misses an acceptance criterion | design or splitting if still needed, else planning |
-   | The plan is not `Approved` | the developer's review of the plan |
-   | Steps without a tick, a test report with failures, or a security report with must-fix problems | implementation |
-   | No test report, or it is older than the code | testing |
-   | No security report, or it is older than the code | security testing |
+## Constraints
 
-   A step that only waits for a device doesn't count as open.
-3. **Run each phase with its own skill.** Load the skill every time instead of working from memory. When it names the next phase, go on with that phase instead of waiting.
-4. **Skip what isn't needed**, and say so in one line: clarification when the change is small and nothing important is open, design when nothing about the look is left to decide, splitting when it fits in one PR, security testing when only texts or looks changed.
-5. **Stop only here:**
-   - There are open questions. Only the developer can answer them.
-   - The plan is ready for review. Show the decisions worth checking, and build nothing before the developer approves it. Then set its status to `Approved` yourself.
-   - The plan turns out to be wrong in a big way.
-   - A part of a split feature is ready. Let the developer review it, then plan the next part when they say so.
-6. **Fix and test again.** When testing finds a failure, or security testing finds something that must be fixed, go back to implementation. Then run both again for what changed. If the same problem is still there after two rounds, stop and show what you know.
-7. **Go on without a device.** "Not ready" only because no device was connected is not a failure. Run security testing anyway, and say at the end what still needs a device.
+- **Stop only for the developer's decisions:** a question only they can answer, a plan to approve, or something that can't be undone.
+- **Try it before you ask.** Ask about what they want, not about what the code does.
+- **After two failed fixes,** test what both took for granted before a third. If that fails too, stop and show what you know.
+- **Don't repeat a slow check** when nothing changed since it passed.
+- **Go on without a device.** A check that could not run is "not run", never a pass.
+- **Leave git to the developer.**
 
-## Running a phase on another model
-
-Do this only when the developer gave a model for the phase.
-
-1. **Start a new agent with that model** for each phase. The files carry what it needs, and a fresh tester has no reason to trust the builder.
-
-   | Phase | Agent |
-   |---|---|
-   | implementation | `android-sdlc:builder`, one for each pull request of the plan |
-   | testing | `android-sdlc:tester` |
-   | security testing | `android-sdlc:security-tester` |
-   | the phases of `plan` | a general agent |
-
-   The first three know their skill and have only the tools they need, so they start with a much smaller context than a general agent.
-2. **Keep the brief short.** Give the project folder, the path of the plan or the feature, what part of it is theirs, and the developer's own words and answers. Point to files instead of retelling them. Tell a general agent also which skill to load, and to do the work itself, on the model it already has.
-3. **Pass its questions on.** An agent can't talk to the developer. It must not guess or approve anything, but end with its questions. Ask them yourself, then send the answers to the same agent.
-4. **Check what comes back, without doing it again.** A report is not proof, but a second full read costs as much as the work. The section "Running on another model" of each skill says what to check. After planning, read the plan. Send mistakes back to the same agent.
-
-## When finished
-
-Give the verdicts of the test report and the security report first, then every criterion that is not a PASS, every open security problem, and why. Add what was built, the files worth reading, which phases were skipped, and which model ran what. Leave git to the developer.
+**Reply:** what changed for the user of the app first, then what the playbook asks for. Say how you know each thing: you ran it, you read it, or it is a guess. Name the steps you skipped, which model ran what, and what still needs a device or a decision. If the developer corrected the same thing twice, offer to make it stick with `explore`.

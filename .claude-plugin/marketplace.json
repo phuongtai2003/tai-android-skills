@@ -1,12 +1,19 @@
 {
   "name": "tai-android-skills",
   "description": "Android development life cycle skills for Claude Code.",
-  "owner": { "name": "Tai Nguyen" },
+  "owner": {
+    "name": "Tai Nguyen"
+  },
   "plugins": [
     {
       "name": "android-sdlc",
+      "description": "Eleven skills that take an Android feature from an idea to tested, security-checked code, fix bugs and refactor.",
+      "author": {
+        "name": "Tai Nguyen"
+      },
+      "category": "development",
       "source": "./",
-      "description": "Ten skills that take an Android feature from an idea to tested, security-checked code."
+      "homepage": "https://github.com/phuongtai2003/tai-android-skills"
     }
   ]
 }

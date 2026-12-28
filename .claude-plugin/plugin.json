@@ -1,6 +1,22 @@
 {
   "name": "android-sdlc",
-  "version": "0.5.0",
-  "description": "Skills for the whole Android development life cycle: explore, requirements, clarification, design, splitting, planning, implementation, testing and security testing, plus a flow skill that runs them in one go.",
-  "author": { "name": "Tai Nguyen" }
+  "displayName": "Android SDLC",
+  "version": "0.6.0",
+  "description": "Skills for the whole Android development life cycle: explore, requirements, clarification, design, splitting, planning, implementation, review, testing and security testing, plus a flow skill that runs a feature, a bug fix or a refactoring in one go.",
+  "author": {
+    "name": "Tai Nguyen",
+    "url": "https://github.com/phuongtai2003"
+  },
+  "homepage": "https://github.com/phuongtai2003/tai-android-skills",
+  "repository": "https://github.com/phuongtai2003/tai-android-skills",
+  "keywords": [
+    "android",
+    "kotlin",
+    "jetpack-compose",
+    "sdlc",
+    "workflow",
+    "testing",
+    "security",
+    "skills"
+  ]
 }
