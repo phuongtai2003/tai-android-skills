@@ -1,6 +1,6 @@
 # Scenarios
 
-Twenty-four small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
+Twenty-seven small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
 
 | # | Skill | Setup |
 |---|---|---|
@@ -24,10 +24,13 @@ Twenty-four small demos of the skills, all on the same sample app. Each one star
 | [18](18-planning-one-part.md) | planning, one part of a split feature | 09 |
 | [19](19-small-change.md) | requirements → planning → implementation → testing | 01 |
 | [20](20-explore-refreshing.md) | explore, refreshing its files | 01, then 20-setup |
-| [21](21-plain-requests.md) | which skill a plain request loads | 01 |
+| [21](21-plain-requests.md) | which skill a plain request loads | 12, then 21-setup |
 | [22](22-flow.md) | flow, with a model for planning and one for building | 01 |
 | [23](23-choosing-a-model.md) | implementation and testing, on a model you choose | 14 |
 | [24](24-security-testing.md) | security testing, finding problems | 12, then 24-setup |
+| [25](25-bug-fix.md) | flow, fixing a bug | 12, then 25-setup |
+| [26](26-refactoring.md) | flow, refactoring | 01 |
+| [27](27-review.md) | review, a small change that breaks something else | 12, then 27-setup |
 
 **Setup** is where the scenario starts. "03" means the project looks as it did at the end of scenario 03. "baseline" is the untouched sample app. "09-setup" is something extra that we add, such as a second feature or a bug.
 
@@ -55,8 +58,8 @@ Every copy is its own git repository, and the starting point is committed. So af
 | 5 minutes | 19, the whole life cycle on a small change |
 | 10 minutes | 22, the same with a single command |
 | 15 minutes | 01, 03, 05, 11, then 14 |
-| Doubters in the room | 04 says no, 10 skips a phase, 14 finds a bug, 24 finds security problems |
-| A team that already has a product | 02, 16, 17, 20 |
+| Doubters in the room | 04 says no, 10 skips a phase, 14 finds a bug, 24 finds security problems, 27 breaks a change that passes all tests |
+| A team that already has a product | 02, 16, 17, 20, 25, 26 |
 
 ## The sample app
 
@@ -67,8 +70,8 @@ You need Claude Code, git, JDK 17 or newer, and the Android SDK with platform 37
 ## Good to know
 
 - **Your result will differ in the details.** Claude writes new text each time. The checks in each file are what should hold every time.
-- **The starting points are real.** They were saved from actual runs of the skills, then cleaned of paths from our computer. The setups for 09, 10, 14, 20 and 24 were written by hand.
-- **What we have run.** All scenarios except 08 and 21, without a device, by agents that followed the skill files. 08 needs a Figma file, and 21 needs live sessions.
+- **The starting points are real.** They were saved from actual runs of the skills, then cleaned of paths from our computer. The setups for 09, 10, 14, 20, 21, 24, 25 and 27 were written by hand.
+- **What we have run.** All scenarios except 08, without a device. 08 needs a Figma file. [What has been tried](../docs/guide/what-has-been-tried.md) says more.
 
 ## Folders
 

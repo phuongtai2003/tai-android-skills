@@ -1,55 +1,35 @@
 ---
 name: splitting
-description: Break a big Android feature into small parts that can each be built, reviewed and merged on their own, usually one PR per part. Use when a feature spans several screens, modules or layers, when the developer asks to split work into PRs, milestones or increments, or when a plan would be too big to review at once. Optional phase.
+description: Break a big Android feature into small parts that can each be built, reviewed and merged on their own. Use when a feature spans several screens, modules or layers, or for 'split this into PRs'. Not for cutting finished code into commits.
 argument-hint: "[feature name, plus how you would like to split it]"
+allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
 ---
 
 # Splitting
 
-## Purpose
+Turn one big feature into small parts that are easy to build, review and undo. Optional.
 
-Turn one big feature into small parts, so that each one is easy to build, review and undo. This phase is optional.
+## Objective
 
-## End goals
+`docs/features/<feature>/parts.md`, clear enough that a new session can pick up any part.
 
-`docs/features/<feature>/parts.md`, where every part says exactly what to build, what to leave out and when it is done. A new session should be able to pick up any part by reading that file.
+## Step 1: Decide if a split is needed
 
-## How to do it
+Read `requirements.md`, `design.md` if it exists, and the code. If a reviewer can read the whole change in one sitting (about 400 changed lines), say so, skip the file and go to `planning`.
 
-If `parts.md` already exists, update it. Leave the parts that are done as they are.
+## Step 2: Cut it into two to six parts
 
-1. **Read** `requirements.md`, `design.md` if it exists, and the code the feature touches.
-2. **Decide if a split is needed.** One PR is enough when a reviewer can read the whole change in one sitting, roughly 400 changed lines or fewer. In that case say so, skip the file and go to `planning`.
-3. **Start from the developer's idea** if they gave one. Keep what works, say plainly what doesn't, and show your version next to theirs so they can choose.
-4. **Cut the feature into parts.** A good part:
-   - does one thing you can describe in a sentence
-   - builds, passes its tests and leaves the app working after it is merged
-   - gives something you can see or test, so prefer a thin slice through all layers over "all the data code, then all the UI"
-   - hides unfinished work from users, for example behind a feature flag or by not linking the screen yet. A button that does nothing is unfinished work
-5. **Put them in order.** What others depend on goes first, then what is most risky or unknown. Say which parts can be built at the same time.
-6. **Check nothing is lost.** Every acceptance criterion belongs to exactly one part: the part that completes it. If only tests can show it until a later part lands, say so.
-7. **Agree with the developer** on the parts and their order, then write the file.
+Start from the developer's idea if they have one. A good part:
 
-## Output
+- does one thing you can say in a sentence
+- leaves the app building, tested and working after the merge
+- is a thin slice through all layers that you can see or test
+- hides unfinished work from users, for example behind a feature flag
 
-```
-# <Feature> parts
+First come the parts that others depend on, then the most risky ones. Every criterion belongs to exactly one part: the one that completes it.
 
-## Overview
-table: part | goal | depends on | size (S, M or L) | status (To do, In progress, Done)
+## Step 3: Agree, then write the file
 
-## Part 1: <name>
-Goal:            one sentence
-Build:           what is included
-Leave out:       what a later part will do
-Touches:         modules or areas
-Completes:       AC-1, AC-4
-Hidden by:       flag or other way, or "nothing to hide"
-Done when:       what you can see or run
-```
+Settle the parts and their order with the developer, then use [references/parts-template.md](references/parts-template.md).
 
-Repeat the last block for each part. Aim for two to six parts. If you need more, the feature is probably several features.
-
-## When finished
-
-Show the overview table. The next phase is `planning`, one part at a time. Plan each part just before building it, because earlier parts change the code that later parts build on.
+**Reply:** the overview table. The next phase is `planning`, one part at a time and just before building it, because earlier parts change the code.
