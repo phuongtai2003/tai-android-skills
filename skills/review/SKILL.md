@@ -30,7 +30,7 @@ Most risky changes are safe because of one fact, like "nothing else reads this s
 | Area | What breaks |
 |---|---|
 | **Updates from an old version** | Tables without a migration, renamed saved keys or stored enum names |
-| **Others who use the code** | A new default, order or format, a value that can now be null or empty. If Android Studio is open, use `android studio find-usages` (see [android-cli.md](../testing/references/android-cli.md)) to catch overloads, extensions and XML references |
+| **Others who use the code** | A new default, order or format, a value that can now be null or empty. If the project is open and synced in Android Studio, use `android studio find-usages` (see [android-cli.md](../testing/references/android-cli.md), passing `--project=<name>` if several are open) alongside grep to catch overloads, extensions and XML references |
 | **Names used as text** | JSON fields, routes, deep links, analytics events |
 | **Timing** | Double tap, rotation, cancel, two writes at once, app killed |
 | **Unusual values** | Zero, negative, empty, very many, another language or time zone |

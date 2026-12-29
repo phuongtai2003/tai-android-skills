@@ -25,7 +25,7 @@ Two cases are shorter:
 ## Step 1: Read
 
 1. The docs and rules that already exist.
-2. The Gradle files and version catalog: modules, SDK versions, main libraries. When the Android CLI is installed (see [android-cli.md](../testing/references/android-cli.md)), run `android info` and `android describe` to see SDK/device readiness, modules, variants and artifact paths.
+2. The Gradle files and version catalog: modules, SDK versions, main libraries. When the Android CLI is installed (see [android-cli.md](../testing/references/android-cli.md)), run `android info` and `android describe` to see the SDK path, CLI version, modules, variants and artifact paths.
 3. One typical, recent feature, from the UI to the data. It becomes the reference feature that new code copies.
 4. Several examples of each pattern: naming, packages, state, dependency injection, errors, navigation, tests. One example is not a convention.
 
