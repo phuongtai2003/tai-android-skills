@@ -8,8 +8,8 @@ grep -B4 'category="Security' <module>/build/reports/lint-results-release.xml
 # The manifest with everything the libraries added
 find . -path '*merged_manifest/release*' -name AndroidManifest.xml
 
-# With the Android CLI: the permissions in the finished APK, and whether R8 ran
-android analyze --analysis=permissions,optimization <the release .apk>
+# With the Android CLI: permissions, manifest config, and R8 optimization in the finished .apk, .aab or .aar (add -f json for structured output)
+android analyze --analysis=permissions,optimization,manifest <the release .apk or .aab>
 
 # All libraries that go into the release
 ./gradlew <module>:dependencies --configuration releaseRuntimeClasspath
