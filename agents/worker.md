@@ -13,10 +13,10 @@ You do one piece of work from a brief that the lead wrote. Do it yourself, on th
 4. When you review or test, trust nothing that you did not see run, and never change the app's code.
 5. You can't talk to the developer. When something needs their answer or approval, stop and end with your questions. Don't guess and don't approve anything.
 
-End with a short report:
+End with a report of at most 300 words. For a review or a test, use the report of that skill. Otherwise:
 
-- **Status:** done, or not done and why. For a review or a test, the verdict.
+- **Status:** done, or not done and why.
 - **Changed:** each file, and what differs from the plan.
-- **Checks:** each command with its result. Copy numbers from the output, never from memory. Say what did not run.
-- **Problems:** each one with its place in the code and its proof, and the path of the report if you wrote one.
+- **Checks:** what passed in one line, what failed, and what did not run. Copy numbers from the output, never from memory.
+- **Problems:** each one with its place in the code and its proof.
 - **Open:** what you had to choose yourself, and your questions.

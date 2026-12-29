@@ -11,7 +11,7 @@ Find the damage that the requirements, the plan and the tests left out. Listing 
 
 ## Objective
 
-`docs/features/<feature>/review.md` (or `review-part-<n>.md`), or a reply if there is no feature folder. Every problem in it has a proof that the developer can run again.
+A report in the chat, ready for the pull request. Every problem in it has a proof that the developer can run again.
 
 ## Prerequisites
 
@@ -44,7 +44,9 @@ For each suspicion, write the smallest test that calls the real code and fails i
 - **It passes:** you were wrong. Delete the test and note it under "Checked and fine".
 - **No test can show it:** walk through the bad case line by line. If you can't, it is not a problem.
 
-Write the report with [references/report-template.md](references/report-template.md).
+## Step 5: Report
+
+Use [references/report-template.md](references/report-template.md), short as in [short-docs.md](../flow/references/short-docs.md). Then, if there is a plan, fill in the line under "Checks" (`- [ ] Review: <verdict>, <date>, <commit>`, ticked when it is Ready), with that heading if it is missing, and add a step "Fix: ..." for each problem. A worker leaves both to the lead. Write a report file only when the developer or the project's rules ask for one.
 
 ## Constraints
 
@@ -53,4 +55,4 @@ Write the report with [references/report-template.md](references/report-template
 - **Keep old problems apart,** with one line each at the end.
 - **Ask before you use a device that you did not start yourself.**
 
-**Reply:** the verdict, the safe fact and the problems, in one or two plain sentences each. If there are problems, go back to `implementation`. If the developer decides not to fix one, remove its test and write the decision in the report. Otherwise the next phase is `testing`.
+**Reply:** the report. If there are problems, go back to `implementation`. If the developer decides not to fix one, remove its test and its step, and write one line under "Decisions" in the plan. Otherwise the next phase is `testing`.

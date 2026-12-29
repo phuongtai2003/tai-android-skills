@@ -30,11 +30,11 @@ Read the plan before you send the second message. That review is the point of th
 
 ## Check
 
-- [ ] `docs/features/expense-export/plan.md` has an architecture diagram and a sequence diagram.
+- [ ] `docs/features/expense-export/plan.md` has at most 2,500 words, and points to the criteria by number instead of copying them.
 - [ ] The steps name real files, and every acceptance criterion has at least one test case.
 - [ ] It lists what needs your approval, such as a new library.
 - [ ] It writes no code. After your second message the status is `Approved`.
 
 ## Worth pointing out
 
-Open the plan somewhere that shows Mermaid diagrams, such as GitHub or Android Studio with a Mermaid plugin.
+Read the plan aloud, from top to bottom. It takes a few minutes, and nothing in it is said twice.

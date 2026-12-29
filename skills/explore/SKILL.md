@@ -44,12 +44,13 @@ Without an answer, use your best guess and mark the rule `(assumed)`.
 
 ## Step 4: Write the files
 
-Use [references/file-templates.md](references/file-templates.md). Update existing files instead of replacing them, and remove what is no longer true. Show the developer the rules and fix what they correct.
+Use [references/file-templates.md](references/file-templates.md), and keep them short as in [short-docs.md](../flow/references/short-docs.md). Update existing files instead of replacing them, and remove what is no longer true. Show the developer the rules and fix what they correct.
 
 ## Constraints
 
-- **Only write what you saw.** Every rule can be checked and names an example file. Good: "Each ViewModel exposes one `StateFlow<XxxUiState>`. Example: `feature/login/LoginViewModel.kt`." Bad: "Follow clean architecture."
-- **Keep `conventions.md` under 100 lines.** Leave out what any good Android developer does.
+- **Only write what you saw.** Every rule can be checked. Good: "Each ViewModel exposes one `StateFlow<XxxUiState>`." Bad: "Follow clean architecture."
+- **Name one reference feature to copy,** and an example file only for a rule that this feature doesn't show. If a test or a lint rule checks something, its name is enough.
+- **Keep `conventions.md` under 100 lines, with one or two lines for each rule.** Every session loads it. Leave out what any good Android developer does.
 - **Don't change code.** Old code that breaks a rule goes under "Known gaps".
 
 **Reply:** the three to five rules that matter most, and everything marked `(assumed)`. For a new feature, the next phase is `requirements`.

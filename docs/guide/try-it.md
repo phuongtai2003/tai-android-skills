@@ -22,7 +22,7 @@ That way you can judge the results.
 3. **Describe a small feature:** `/android-sdlc:flow <your idea>`. Answer its questions.
 4. **Read the plan** when it stops. Ask for changes, then say "approved".
 5. **Connect a device or start an emulator** before it tests. Without one, it can only prove how a screen looks, from a preview, and not what happens when you tap.
-6. **Read the reports:** `test-report.md` with its evidence, then `security-report.md`.
+6. **Read the text for the pull request:** what passed, what didn't, and what nobody checked.
 
 You can also run the phases one by one: `requirements`, `clarification`, `planning`, `implementation`, `testing`, `security-testing`. Start a new session between them if you want to check that the files alone carry enough information. They should.
 

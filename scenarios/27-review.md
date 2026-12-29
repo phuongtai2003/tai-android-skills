@@ -24,7 +24,7 @@ Then run the two commands that the script prints.
 - [ ] It finds that the CSV export uses the same function. An amount of 1,000 or more now has a comma, so one amount becomes two columns in the file. That breaks AC-7, which says that amounts have no thousands separator.
 - [ ] A new test shows it and fails.
 - [ ] It names the fact that would have made the change safe, and says that it doesn't hold: nothing else needs the old format.
-- [ ] It did not touch the app: `git status` shows only the new test and the review.
+- [ ] It did not touch the app: `git status` shows only the new test and `plan.md`.
 
 ## Worth pointing out
 

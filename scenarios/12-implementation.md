@@ -27,7 +27,7 @@ Nothing, unless it finds a big problem with the plan.
 - [ ] Steps in `plan.md` are ticked one by one.
 - [ ] New code follows the rules from scenario 01: one `StateFlow` per screen, no `LiveData`, test names as sentences.
 - [ ] `./gradlew testDebugUnitTest` passes.
-- [ ] Differences from the plan are listed under "Changes to the plan".
+- [ ] The reply names what differs from the plan, and the plan says what was really built.
 - [ ] Without a device, the step with the UI tests stays unticked and says why.
 
 ## Worth pointing out

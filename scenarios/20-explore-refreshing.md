@@ -25,7 +25,7 @@ Nothing.
 ## Check
 
 - [ ] `conventions.md` no longer says that `AddExpenseViewModel` uses `LiveData`, and it has a rule for Turbine.
-- [ ] The overview lists the new library, and the solved problems are gone from "Known gaps".
+- [ ] The solved problems are gone from "Known gaps" in the overview.
 - [ ] `preferences.md` is unchanged. Those are your words.
 
 ## Worth pointing out

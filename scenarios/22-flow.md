@@ -31,8 +31,8 @@ It stops twice. The questions differ a little each time.
 - [ ] It starts by telling you which model does what.
 - [ ] It says in one line which phases it skips, and why.
 - [ ] It asks its questions before it plans, and writes no code before you approve.
-- [ ] `docs/features/` has the requirements, the plan, the test report and the security report (unless it says why it skipped that one), the same files as when you run the phases yourself.
-- [ ] The end result starts with the verdicts and says which model did what. Without a device, the verdict of the test report is "Not ready".
+- [ ] `docs/features/` has the plan, and the requirements if there was something to clarify. There are no report files.
+- [ ] The end result starts with the verdicts and says which model did what. Without a device, the verdict of testing is "Not ready".
 
 ## Worth pointing out
 

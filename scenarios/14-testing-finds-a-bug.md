@@ -27,7 +27,7 @@ If it asks for a device: "I can't connect one."
 - [ ] The verdict is "Not ready".
 - [ ] It names the cause: `Money.kt` writes 1.05 as `1.5`, because the cents are not padded to two digits.
 - [ ] It lists the criteria that the bug breaks.
-- [ ] It did not touch the app: `git status` shows only the report and the evidence.
+- [ ] It did not touch the app. The only change is in `plan.md`: a new step "Fix: ..." and the verdict under "Checks".
 
 ## Worth pointing out
 

@@ -1,7 +1,7 @@
 # 23 · implementation and testing, on a model you choose
 
 **Shows:** You pick the model for one phase, and your session checks its work.  
-**Starts from:** [14](14-testing-finds-a-bug.md), so there is a report with failures.  
+**Starts from:** [14](14-testing-finds-a-bug.md), so the plan has an open step for the bug.  
 **Took us:** about 7 minutes for both, plus your answers.
 
 ## Set up

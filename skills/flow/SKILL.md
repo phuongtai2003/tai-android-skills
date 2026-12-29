@@ -54,8 +54,9 @@ Make a task list with one task for each step, in the playbook's order, before yo
 - **Stop only for the developer's decisions:** a question only they can answer, a plan to approve, or something that can't be undone.
 - **Try it before you ask.** Ask about what they want, not about what the code does.
 - **After two failed fixes,** test what both took for granted before a third. If that fails too, stop and show what you know.
-- **Don't repeat a slow check** when nothing changed since it passed.
+- **Don't repeat a slow check** when nothing changed since it passed. One proof for each criterion is enough.
+- **Keep every document and report short,** as in [references/short-docs.md](references/short-docs.md).
 - **Go on without a device.** A check that could not run is "not run", never a pass. A rendered preview can still show how a screen looks.
 - **Leave git to the developer.**
 
-**Reply:** what changed for the user of the app first, then what the playbook asks for. Say how you know each thing: you ran it, you read it, a worker reported it, or it is a guess. Name the steps you skipped, which model ran what, and what still needs a device or a decision. If the developer corrected the same thing twice, offer to make it stick with `explore`.
+**Reply:** at most 300 words: what changed for the user of the app first, then what the playbook asks for. Say how you know each thing: you ran it, you read it, a worker reported it, or it is a guess. Name the steps you skipped, which model ran what, and what still needs a device or a decision. If the developer corrected the same thing twice, offer to make it stick with `explore`.

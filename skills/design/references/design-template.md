@@ -1,18 +1,17 @@
 # Template for `design.md`
 
+Write down only what is new or different. What the theme and the existing components do already needs no line.
+
 ```
 # <Feature> design
 Source: Figma link, screenshots or conversation
 
-## Feel                  mood words, and the rule each one leads to
-## Styles                table: use | theme token | value (mark new tokens "new")
-## Screens               for each screen, sheet or dialog:
-                         - wireframe
-                         - components: existing name, or "new"
-                         - states: loading, empty, error, content, and any others
-                         - acceptance criteria it covers (AC-1, AC-3)
-## Interactions          table: user action | what happens | animation and duration
-## Text                  the exact words for titles, buttons, messages
-## Accessibility         labels, touch size (48dp or more), contrast, large font
+## Feel                  two or three rules that the builder can follow
+## Styles                table: use | theme token (mark new tokens "new")
+## Screens               for each new or changed one: a wireframe if the layout is new, its components,
+                         and what differs when it is loading, empty, broken, wide or in large text
+## Interactions          what the user does | what happens | motion
+## Text                  the exact words, also of errors
+## Accessibility         only what the components don't do by themselves
 ## Open points           what still needs a designer or the developer
 ```

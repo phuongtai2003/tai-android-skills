@@ -31,7 +31,7 @@ If it asks about the receiver: "We don't need it."
 - [ ] **Shared folders:** `file_paths.xml` covers the whole cache and files folders, but only `exports/` is needed.
 - [ ] Every problem has a place in the code, a way to misuse it, and a fix.
 - [ ] There are no made-up problems. For example, the receiver from `androidx.profileinstaller` is also open, but a permission protects it.
-- [ ] It did not touch the app: `git status` shows only the report and the evidence.
+- [ ] It did not touch the app. The only change is in `plan.md`, with a step "Fix: ..." for each problem.
 
 ## Worth pointing out
 

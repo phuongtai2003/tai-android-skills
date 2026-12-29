@@ -1,6 +1,6 @@
 # Recording evidence
 
-Name each file after the criterion it proves.
+Save one picture or video for each criterion that no test shows, and name it after the criterion. Save no logs of runs that passed, because the numbers are in the report.
 
 ```bash
 E=docs/features/<feature>/evidence && mkdir -p "$E"
@@ -20,4 +20,4 @@ adb -s $D pull /sdcard/AC-1.mp4 "$E/"
 adb -s $D logcat -d '*:E' > "$E/errors.log"
 ```
 
-Use test accounts and made-up data. Evidence often ends up in a PR, so it must not show real people's details.
+Use test accounts and made-up data. Evidence often ends up in a PR, so it must not show real people's details. It doesn't belong in git: if the folder isn't ignored yet, offer to add `docs/features/*/evidence/` to `.gitignore`.

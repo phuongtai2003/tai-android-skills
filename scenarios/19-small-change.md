@@ -42,7 +42,7 @@ If it asks something else: "Go with your recommendation." For a device: start an
 
 ## Check
 
-- [ ] The documents are short, because the change is small.
+- [ ] The documents are short, because the change is small: about 300 words each.
 - [ ] The code change is small too: one new function and one changed line on the screen.
 - [ ] Amounts no longer go through floating point.
 - [ ] Without a device the verdict is "Not ready", because nobody has seen the screen yet.

@@ -1,7 +1,7 @@
 # 15 · implementation, fixing what testing found
 
 **Shows:** The loop back from testing to implementation.  
-**Starts from:** [14](14-testing-finds-a-bug.md), so there is a report with failures.  
+**Starts from:** [14](14-testing-finds-a-bug.md), so the plan has an open step for the bug.  
 **Took us:** about 1 minute.
 
 ## Set up
@@ -24,7 +24,7 @@ Nothing.
 
 ## Check
 
-- [ ] It starts from `test-report.md`, not from the plan.
+- [ ] It starts from the step "Fix: ..." in the plan, not from the first step.
 - [ ] It fixes the cause in `Money.kt` and leaves the tests as they are.
 - [ ] All unit tests pass again, and it tells you to run `testing` once more.
 

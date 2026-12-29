@@ -11,7 +11,7 @@ Find the common mistakes that put users at risk, before someone else does.
 
 ## Objective
 
-`docs/features/<feature>/security-report.md` (or `security-report-part-<n>.md`, or `docs/security-report.md` for the whole app), with a result for every check that applies, and the proof in `evidence/security/` next to it.
+A report in the chat, ready for the pull request, with every problem and its proof, and the names of the checks that passed.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ Find the common mistakes that put users at risk, before someone else does.
 
 Read the diff against the target branch file by file: code, resources, manifest, Gradle, new files, and the existing code it passes data to. If everything is merged, find its commits with `git log --stat`. Check the whole app only when asked. Ask about anything that the requirements and the plan don't mention, like a new receiver or permission.
 
-Write down which private data the feature handles, and where it comes in, is kept and goes out.
+Work out which private data the feature handles, and where it comes in, is kept and goes out.
 
 ## Step 2: Let the tools look first
 
@@ -35,9 +35,9 @@ Work through [references/checks.md](references/checks.md) and read the code behi
 
 With a device, use the feature with made-up data, then look at the log and the app's files. Ask before you use a device that you did not start yourself.
 
-## Step 4: Write the report
+## Step 4: Report
 
-Give each check PASS, FAIL, INCONCLUSIVE, NOT RUN, or "doesn't apply" with the reason. Use [references/report-template.md](references/report-template.md).
+A check passes, fails, could not run, or doesn't apply. Use [references/report-template.md](references/report-template.md), short as in [short-docs.md](../flow/references/short-docs.md). Then, if there is a plan, fill in the line under "Checks" (`- [ ] Security testing: <verdict>, <date>, <commit>`, ticked when it is Ready), with that heading if it is missing, and add a step "Fix: ..." for each problem that must be fixed. A worker leaves both to the lead. Write a report file only when the developer or the project's rules ask for one.
 
 ## Constraints
 
@@ -48,4 +48,4 @@ Give each check PASS, FAIL, INCONCLUSIVE, NOT RUN, or "doesn't apply" with the r
 - **Don't change the app.** The fix belongs to `implementation`.
 - **This is not a penetration test.** Recommend one for payments, health data or a high risk of attack.
 
-**Reply:** the verdict and the must-fix problems first, in one or two plain sentences each. If something must be fixed, go back to `implementation`, then run `testing` and this phase again for what changed. If the feature was split, go on to `planning` for the next part.
+**Reply:** the report, with the must-fix problems first. If something must be fixed, go back to `implementation`, then run `testing` and this phase again for what changed. If the feature was split, go on to `planning` for the next part.

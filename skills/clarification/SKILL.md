@@ -2,7 +2,7 @@
 name: clarification
 description: Find the holes in an Android feature's requirements and close them with the developer, a few questions at a time. Use when requirements are drafted, or for 'what are we missing?', 'what is unclear?' or 'ask me questions about it'. Not for problems in code that is already written.
 argument-hint: "[feature name]"
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # Clarification
@@ -30,7 +30,7 @@ Suggest improvements separately. Add one only after a yes. Rejected ones go to "
 
 ## Step 3: Update the file straight away
 
-Change the flow and the criteria, keep the AC numbers, and move the question to "Decisions" with who decided it. The file must never say two things.
+Change the flow and the criteria, keep the AC numbers, and turn the question into one line under "Decisions". The file must never say two things, and it stays short as in [short-docs.md](../flow/references/short-docs.md).
 
 ## Step 4: Repeat, then stop
 

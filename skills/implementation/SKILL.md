@@ -20,7 +20,7 @@ Every step of the plan is done and ticked, its tests are written, and build, uni
 
 ## Step 1: Find where to start
 
-Problems from a review, test report or security report come first. Otherwise start at the first step without a tick. Read the plan and the feature it says to copy, and other documents only when the plan points to them. Run the build and unit tests once, so that you know what was already broken.
+Problems that a review, a test or a security test found come first. They are steps in the plan that start with "Fix", or in the message or a report. Otherwise start at the first step without a tick. Read `requirements.md`, the plan and the feature it says to copy, and other documents only when the plan points to them. Run the build and the unit tests of the modules you will change once, so that you know what was already broken.
 
 ## Step 2: Do one step at a time
 
@@ -30,7 +30,7 @@ Problems from a review, test report or security report come first. Otherwise sta
 
 ## Step 3: Look at the UI, then write its tests
 
-If the project can render previews, write one for each new or changed state of a screen, render it with `--component-tree` and `--daemon` as in [android-cli.md](../testing/references/android-cli.md), open the image, and check the component tree for spacing, states and accessibility. Fix what looks wrong. Then write the UI and e2e tests. Make sure they compile, and list them as "not run". `testing` runs them once, for the whole feature. If a step can't be built without a device, use only one that you started yourself or that the developer named.
+If the project can render previews, write one for each new or changed state of a screen, render it with `--component-tree` and `--daemon` as in [android-cli.md](../testing/references/android-cli.md), open the image, and check the component tree for spacing, states and accessibility. Fix what looks wrong. Then write the UI and e2e tests that the plan names. Make sure they compile, or that their syntax is right, and list them as "not run". `testing` runs them once, for the whole feature. If a step can't be built without a device, use only one that you started yourself or that the developer named.
 
 ## Step 4: Check once at the end
 
@@ -39,11 +39,11 @@ After your last step, format the code the way the project does, build the app, r
 ## Constraints
 
 - **Follow the project:** `preferences.md`, then `conventions.md`, then the closest code, then your own taste.
-- **When the plan is wrong:** note a small difference in the plan under "Changes to the plan". For a big one, like a new library or a criterion that can't be met, stop and agree on a new plan.
+- **When the plan is wrong:** for a small difference, correct the plan where it is wrong and name the difference in your reply. For a big one, like a new library or a criterion that can't be met, stop and agree on a new plan.
 - **Fix causes, not symptoms.** After two failed fixes, test what both took for granted before you try a third.
 - **Keep tests honest.** Never delete, skip or weaken one to get it green.
 - **Stay in scope.** Mention other problems instead of fixing them.
 - **Protect user data.** None in logs, analytics or test files.
 - **Leave git to the developer.**
 
-**Reply:** what was built, what differs from the plan, and which checks passed, failed or did not run. If the feature was split, update the part's status in `parts.md`. The next phase is `review` if the change is risky (stored data, money, sign-in, background work, shared code), otherwise `testing`.
+**Reply:** what was built, what differs from the plan, and which checks passed, failed or did not run. If the feature was split, update the part in `parts.md`. The next phase is `review` if the change is risky (stored data, money, sign-in, background work, shared code), otherwise `testing`.

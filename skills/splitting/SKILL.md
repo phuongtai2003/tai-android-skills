@@ -2,7 +2,7 @@
 name: splitting
 description: Break a big Android feature into small parts that can each be built, reviewed and merged on their own. Use when a feature spans several screens, modules or layers, or for 'split this into PRs'. Not for cutting finished code into commits.
 argument-hint: "[feature name, plus how you would like to split it]"
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # Splitting
@@ -30,6 +30,6 @@ First come the parts that others depend on, then the most risky ones. Every crit
 
 ## Step 3: Agree, then write the file
 
-Settle the parts and their order with the developer, then use [references/parts-template.md](references/parts-template.md).
+Settle the parts and their order with the developer, then use [references/parts-template.md](references/parts-template.md), short as in [short-docs.md](../flow/references/short-docs.md).
 
 **Reply:** the overview table. The next phase is `planning`, one part at a time and just before building it, because earlier parts change the code.

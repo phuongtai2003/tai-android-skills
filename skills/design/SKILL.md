@@ -2,7 +2,7 @@
 name: design
 description: Agree on how an Android feature looks, feels and moves, from Figma, screenshots or a conversation. Use when a feature has new or changed UI, or when the developer shares a mockup or wants to decide the look of a screen. Not for writing the Compose code.
 argument-hint: "[feature name, plus Figma link, screenshots or a description]"
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # Design
@@ -27,6 +27,6 @@ Mockups usually show only the happy path. Add the loading, empty and error state
 
 ## Step 3: Show it, then write it
 
-Sketch each screen as a text wireframe and adjust until the developer is happy. Write the file with [references/design-template.md](references/design-template.md). If a choice changes behavior, update the criteria in `requirements.md` too.
+Sketch each screen as a text wireframe and adjust until the developer is happy. Write the file with [references/design-template.md](references/design-template.md), short as in [short-docs.md](../flow/references/short-docs.md). If a choice changes behavior, update the criteria in `requirements.md` too.
 
 **Reply:** the wireframes, and anything new in the design system. The next phase is `splitting` if the feature is big, otherwise `planning`.
