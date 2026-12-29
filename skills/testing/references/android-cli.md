@@ -23,6 +23,18 @@ When Android Studio (Quail 2+) is open, look up current Maven and tool versions 
 android studio version-lookup androidx.window:window compose kotlin agp
 ```
 
+## Topic skills
+
+Official Android skills cover specific APIs and domains (such as on-device AI / ML Kit GenAI, R8, edge-to-edge, Compose, or Wear):
+
+```bash
+android skills list
+android skills find "genai"                   # search by API or topic keyword
+android skills add <skill-id>                 # only after the developer approves
+```
+
+- **Suggest matching skills to the developer; don't install them without approval.**
+
 ## See a screen without a device
 
 Use `<target>` for the module and variant, such as `:app` or `:feature:home@demoDebug`.

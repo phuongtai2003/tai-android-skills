@@ -34,7 +34,7 @@ Take proof from the code, the official Android docs (`android docs search` and `
 
 ## Step 4: Choose the tech
 
-Prefer what the project uses. When there is a real choice, recommend one. When Android Studio is open, check current versions with `android studio version-lookup` instead of guessing. Mark every new library, because the developer must approve it.
+Prefer what the project uses. When there is a real choice, recommend one. When Android Studio is open, check current versions with `android studio version-lookup` instead of guessing. When the feature relies on a specialized Android API or domain (for example on-device AI, ML Kit, CameraX, or Wear), check `android skills find <keyword>` and note any matching official skills to suggest—don't install them without approval. Mark every new library, because the developer must approve it.
 
 ## Step 5: Write the file
 

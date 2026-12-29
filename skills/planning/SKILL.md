@@ -28,7 +28,7 @@ Name the data first: types that can't hold an impossible combination, and one ow
 
 **Settle the contract first** when the app needs something from a server that doesn't exist yet. Write `contract.md` next to the plan: endpoints, fields with their types, errors, and one example each. The app is then built against a fake that follows it.
 
-When you are not sure about an Android API or library version, look it up with `android docs search "<words>"`, `android docs fetch <kb:// address>`, or `android studio version-lookup` (see [android-cli.md](../testing/references/android-cli.md)), or on developer.android.com. When something else is unknown, answer it with one short experiment outside the app's code. Stop as soon as you have the answer, because planning is not building. What takes longer goes under "Risks" and becomes the first step.
+When you are not sure about an Android API or library version, look it up with `android docs search "<words>"`, `android docs fetch <kb:// address>`, or `android studio version-lookup` (see [android-cli.md](../testing/references/android-cli.md)), or on developer.android.com. When the feature relies on a specialized Android API or domain (such as on-device AI, ML Kit, CameraX, or Wear), also check `android skills find <keyword>` for an official topic skill. When something else is unknown, answer it with one short experiment outside the app's code. Stop as soon as you have the answer, because planning is not building. What takes longer goes under "Risks" and becomes the first step.
 
 ## Step 3: Write the plan
 
@@ -38,7 +38,7 @@ Use [references/plan-template.md](references/plan-template.md).
 - **A step's check** is the fastest command that proves it, usually the tests of one module. Don't put checks of the whole project, release builds or device tests into steps. `testing` and `security-testing` run those once, at the end.
 - **Pull requests** are as few as a reviewer can still read.
 - **Work packages** say who may change which files, so that a worker can be briefed from the plan. Only a plan with several pull requests or codebases needs them. Two packages never change the same file at the same time.
-- **Test cases** cover every criterion at the cheapest level that proves it: unit, preview, UI, e2e, and manual only for what code can't check. A preview proves how a state looks, without a device. If the project can't render one yet, put `ui-tooling` under "Needs approval".
+- **Test cases** cover every criterion at the cheapest level that proves it: unit, preview, UI, e2e, and manual only for what code can't check. A preview proves how a state looks, without a device. If the project can't render one yet, put `ui-tooling` under "Needs approval". If a matching official Android skill exists and is not installed yet, put it under "Needs approval" too so the builder can use it once approved.
 - **It is enough on its own.** The workers who build and test read only the plan and the code, so copy the text of each criterion, and give each step its texts and limits.
 - **It is short.** Every agent reads it, so stay under 30 KB. Leave out what the code shows and code beyond signatures.
 

@@ -82,7 +82,7 @@ If Google's `android` command is installed, the skills use it. Without it they u
 | Phase | What it adds |
 |---|---|
 | explore | Inspects SDK/device readiness (`info`, `sdk list`) and maps modules, variants and artifact paths (`describe`) |
-| requirements, planning | Looks up Android APIs in the current official documentation (`docs`) and checks current library versions (`studio version-lookup`) |
+| requirements, planning | Looks up Android APIs in the current official documentation (`docs`), checks current library versions (`studio version-lookup`), and searches for matching official topic skills (`skills find`) |
 | implementation | Runs fast file-level compiler/lint checks when Android Studio is open (`studio analyze-file`), and renders Compose previews with `--component-tree` and `--daemon` |
 | review, refactoring, investigation | Finds semantic callers and declarations across Kotlin, Java and XML when Android Studio is open (`studio find-usages`, `find-declaration`), and checks R8 optimization on release artifacts (`analyze`) |
 | testing, bug fix | Starts a headless emulator (or remote device), deploys with fast delta install (`install`/`run`), taps by text or annotated screenshots (`input`, `screen capture --annotate` + `resolve`), inspects layouts (`layout --flat`/`--full`), and renders previews with `--component-tree` |
