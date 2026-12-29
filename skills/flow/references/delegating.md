@@ -1,0 +1,42 @@
+# Delegating
+
+The lead designs, briefs and checks. A worker does one piece of work, reports, and is gone. There is one agent for every job, `android-sdlc:worker`. The skill in its brief makes it a builder, a reviewer or a tester.
+
+| Work | Skill in the brief | Check when it is back |
+|---|---|---|
+| Building, bug fix, refactoring | `android-sdlc:implementation` | The changed files against the plan, the numbers in `build/test-results/`, and the diff. Read the risky parts line by line: stored data, security, money, deletes, and what differs from the plan. Run the unit tests yourself only when testing doesn't come next |
+| Review | `android-sdlc:review` | Run the test behind each problem and read its line. Drop what doesn't hold, and say how many. Only tests and the report may have changed |
+| Testing | `android-sdlc:testing` | Every number, every screenshot behind a PASS, and the code behind every FAIL. Don't run the tests again |
+| Security testing | `android-sdlc:security-testing` | The code behind every problem and every PASS that matters |
+| Reading a lot of code | none | The places it names. It must not change anything |
+
+**Do it yourself** when the edit is a few lines in one file and you know them already. Then the brief would take longer than the work. Never review or test your own code: whoever wrote it doesn't see its mistakes.
+
+## The brief
+
+A worker starts without this conversation. What the brief leaves out, it has to find again, and that is what makes a worker slow.
+
+```
+Goal:         the result in one or two lines, and the developer's own words
+Skill:        the skill to load
+Read first:   full paths: principles.md, the plan or playbook, the feature to copy
+Project:      its folder, and the branch to compare with
+Yours:        the steps or work packages, and the files it may change
+Data shape:   the types and who owns them, or the heading in the plan
+Keep:         what must not change
+Done when:    what can be checked
+Run:          the exact commands
+```
+
+- **Give paths, not retold files.** What the plan says already needs only its heading.
+- **Add no checks that the plan doesn't name.** Every one costs minutes.
+- **Don't tell a reviewer what you expect to find.**
+
+## Rules
+
+1. **One worker for each phase and each codebase.** All Android work packages go to the same builder. Only when the plan has more than three pull requests, take one for every two or three of them.
+2. **At the same time** run only what can't get in each other's way: testing and security testing, because neither changes code, or work packages in different codebases whose contract is settled. They must not share a device: without a second one, the security tester works without.
+3. **Models:** `haiku`, `sonnet`, `opus` and `fable`. Without a choice, the worker runs on the model of this session. If a chosen one is not available, ask. Don't quietly use another. Start a review with high effort if you can set it.
+4. **Wait for it, and pass its questions on.** It can't talk to the developer and must not guess. Ask them yourself, and send the answers to the same worker.
+5. **What it says is a claim.** Open the diff, or the review or report file that it wrote, before you start the next worker. Tell the developer what you checked yourself and what you only heard.
+6. **Send mistakes back to the same worker.** It still knows the code. A review or a test always gets a new one.

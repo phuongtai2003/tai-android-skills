@@ -16,7 +16,7 @@ Every step of the plan is done and ticked, its tests are written, and build, uni
 ## Prerequisites
 
 - **An approved plan:** `docs/features/<feature>/plan.md` (or `plan-part-<n>.md`). If it is not `Approved`, ask for that first. For a bug fix or refactoring from `flow`, the brief takes its place.
-- **Only if the developer named a model** (`model=<name>`, or in words), run this in the agent `android-sdlc:builder`, as in [running-a-phase-in-an-agent.md](../flow/references/running-a-phase-in-an-agent.md). Otherwise, or if you are that agent, do the work right here and don't ask for a model.
+- **Who does it.** From `flow`, or when the developer named a model (`model=<name>`, or in words), give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
 
 ## Step 1: Find where to start
 

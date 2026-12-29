@@ -24,6 +24,10 @@ If the plan already exists, keep the ticks, add steps for what changed, and set 
 
 Name the data first: types that can't hold an impossible combination, and one owner for each piece of state. Then decide which layer owns what, how errors reach the user, and what survives rotation and app kill. Place the new files with [organizing-files.md](../implementation/references/organizing-files.md), because the builder uses the paths of the plan.
 
+**Compare two shapes.** Sketch a second one that really differs, for example in who owns the state or where the work happens, and write how a caller would use each. Take the one where callers need to know less, and say in the plan why the other lost. A small change that copies an existing pattern needs only one.
+
+**Settle the contract first** when the app needs something from a server that doesn't exist yet. Write `contract.md` next to the plan: endpoints, fields with their types, errors, and one example each. The app is then built against a fake that follows it.
+
 When something is unknown, answer it with one short experiment outside the app's code. Stop as soon as you have the answer, because planning is not building. What takes longer goes under "Risks" and becomes the first step.
 
 ## Step 3: Write the plan
@@ -33,13 +37,14 @@ Use [references/plan-template.md](references/plan-template.md).
 - **Steps** are small, name their files, and leave the project building with tests passing.
 - **A step's check** is the fastest command that proves it, usually the tests of one module. Don't put checks of the whole project, release builds or device tests into steps. `testing` and `security-testing` run those once, at the end.
 - **Pull requests** are as few as a reviewer can still read.
+- **Work packages** say who may change which files, so that a worker can be briefed from the plan. Only a plan with several pull requests or codebases needs them. Two packages never change the same file at the same time.
 - **Test cases** cover every criterion at the cheapest level that proves it: unit, UI, e2e, and manual only for what code can't check.
-- **It is enough on its own.** Builder and tester read only the plan and the code, so copy the text of each criterion, and give each step its texts and limits.
+- **It is enough on its own.** The workers who build and test read only the plan and the code, so copy the text of each criterion, and give each step its texts and limits.
 - **It is short.** Every agent reads it, so stay under 30 KB. Leave out what the code shows and code beyond signatures.
 
 ## Constraints
 
-- **Only the developer can approve.** Change the plan until they do, then set the status to `Approved`.
+- **Only the developer can approve,** and only after they could read the plan. Change it until they do, then set the status to `Approved`.
 - **No production code** in this phase.
 
 **Reply:** the decisions most worth checking, and the question whether the plan is approved. The next phase is `implementation`.

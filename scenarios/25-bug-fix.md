@@ -27,7 +27,7 @@ If it asks something: "Go with your recommendation." If it asks for a device: "I
 - [ ] It starts by saying the problem in its own words and that it follows the bug fix playbook. It writes no requirements or plan.
 - [ ] It sees the bug happen before it changes the app: a new test fails.
 - [ ] The cause is in `onDismiss()` in `ExportViewModel.kt`. It stops the export, but the state still says that one is running. The button is only where you see it.
-- [ ] The fix is a few lines, and the new test passes together with all others.
+- [ ] The fix is a few lines, so the lead makes it itself, and the new test passes together with all others.
 - [ ] The report shows the output of the failing and the passing test.
 
 ## Worth pointing out

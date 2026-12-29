@@ -15,7 +15,7 @@ Find the damage that the requirements, the plan and the tests left out. Listing 
 
 ## Prerequisites
 
-- **Fresh eyes.** If this code was written in this session, or the developer named a model, run this in the agent `android-sdlc:reviewer`, as in [running-a-phase-in-an-agent.md](../flow/references/running-a-phase-in-an-agent.md). Otherwise, or if you are that agent, do the work right here and don't ask for a model.
+- **Fresh eyes.** From `flow`, when this code was written in this session, or when the developer named a model, give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
 
 ## Step 1: Get the change
 

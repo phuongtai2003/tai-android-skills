@@ -4,13 +4,15 @@
 # <Feature> plan
 Status: Waiting for review
 
-## Approach           three to five lines, and why this way
+## Approach           three to five lines, why this way, and why the other shape lost
 ## Criteria           AC-1 ..., copied from requirements.md, only what this plan completes
 ## Architecture       Mermaid flowchart; mark new and changed parts
 ## Files              tree of the folders this changes; mark new files
 ## Main flow          Mermaid sequence diagram, with the most important failure
 ## Data and API       key types and function signatures only
 ## Behavior           rules the diagrams don't show: limits, double taps, cancel, cleanup
+## Work packages      only with several pull requests or codebases
+table: # | package | codebase | may change | depends on | done when
 ## Steps              with more than one pull request, a heading for each: ### Pull request 1: <what>
 - [ ] 1. <what> (AC-1)
       Files: `path/A.kt` (new), `path/B.kt` (change)

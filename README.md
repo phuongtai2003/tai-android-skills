@@ -2,7 +2,7 @@
 
 Eleven Claude Code skills for Android work, from the first idea to code that is tested and checked for security problems.
 
-An AI that starts coding straight away guesses: what the feature should do, how your project is built, and whether the result works. These skills replace the guessing with small steps. Each step ends in a file or a proof that you can read, correct and approve. You stay in charge, and every session follows the same rules.
+An AI that starts coding straight away guesses: what the feature should do, how your project is built, and whether the result works. These skills replace the guessing with small steps. Each step ends in a file or a proof that you can read, correct and approve. Your session works like a tech lead: it designs, plans and checks, and gives the building and testing to fresh workers. You stay in charge, and every session follows the same rules.
 
 ## Install
 
@@ -37,7 +37,7 @@ claude --plugin-dir /path/to/tai-android-skills
 1. Run [`/android-sdlc:explore`](skills/explore/SKILL.md) once in your project. It learns how your code is written and saves the rules.
 2. Use [`/android-sdlc:flow`](skills/flow/SKILL.md) for everything else.
 
-That's it. `flow` uses the other skills for you. Want to see it on a sample app first? [scenarios/](scenarios/README.md) has 27 small demos.
+That's it. `flow` uses the other skills for you. Want to see it on a sample app first? [scenarios/](scenarios/README.md) has 29 small demos.
 
 ## Usage
 
@@ -62,6 +62,7 @@ It reads your request, picks a playbook, and tells you which one in its first me
 | [feature](skills/flow/playbooks/feature.md) | New or changed behavior, or a feature that is halfway | Build before you approve the plan |
 | [bug fix](skills/flow/playbooks/bug-fix.md) | Something that should work and doesn't | Change code before it has seen the bug |
 | [refactoring](skills/flow/playbooks/refactoring.md) | The same behavior in better code | Change code before tests hold the behavior |
+| [investigation](skills/flow/playbooks/investigation.md) | A question whose answer needs proof | Change your code |
 
 It stops when it has a question that only you can answer, when a plan needs your approval, and when a part of a split feature is ready for review.
 
@@ -73,12 +74,21 @@ It stops when it has a question that only you can answer, when a plan needs your
 - **Above the row** are the optional phases.
 - **The arrows below** go back, like Testing sending a failure to Implementation.
 
+### A lead and its workers
+
+| | Does | Never does |
+|---|---|---|
+| **Lead:** your session | Requirements, design, plan, briefs, checking the results | Write app code, except a few lines that it knows already |
+| **Worker:** starts fresh for each piece of work | Building, review, testing, security testing | Decide the design, approve anything, or check its own code |
+
+There is one [worker](agents/worker.md) for every job. The skill that the lead names in the [brief](skills/flow/references/delegating.md) makes it a builder, a reviewer or a tester.
+
 ### Choose models
 
-A strong model for thinking and a faster one for building is a good mix:
+A strong model for the lead and a faster one for the workers is a good mix. Start Claude Code with the strong one, or switch with `/model`, and name the other:
 
 ```text
-/android-sdlc:flow plan=opus build=sonnet <idea>
+/android-sdlc:flow build=sonnet <idea>
 ```
 
 More in [the guide](docs/guide/models.md).
@@ -108,7 +118,7 @@ More in [the guide](docs/guide/models.md).
 | [testing](skills/testing/SKILL.md) | You want proof that it does what was agreed | `test-report.md`, `evidence/` |
 | [security-testing](skills/security-testing/SKILL.md) | You want to know if it is safe to ship | `security-report.md` |
 | **Run it all** | | |
-| [flow](skills/flow/SKILL.md) | You have a feature, a bug or a refactoring | The steps that fit, and their proof |
+| [flow](skills/flow/SKILL.md) | You have a feature, a bug, a refactoring or a hard question | The steps that fit, and their proof |
 
 ### Without typing a command
 
@@ -122,8 +132,8 @@ With that line, all 15 plain requests in [scenario 21](scenarios/21-plain-reques
 
 ## Guide
 
-- [How it works](docs/guide/how-it-works.md): the files, which phases you need, where the time goes, how new code is organized, and what review and security testing look for
-- [Models](docs/guide/models.md): one model for thinking, another for building
+- [How it works](docs/guide/how-it-works.md): the lead and its workers, the files, which phases you need, where the time goes, how new code is organized, and what review and security testing look for
+- [Models](docs/guide/models.md): one model for the lead, another for the workers
 - [Try it on your project](docs/guide/try-it.md): a first run, step by step
 - [What has been tried](docs/guide/what-has-been-tried.md): what we ran, what we found, and what nobody has run yet
 
@@ -133,19 +143,21 @@ The skills follow the [Agent Skills](https://agentskills.io/home) format, with a
 
 ```
 .claude-plugin/         plugin and marketplace info
-agents/                 the agents that build, review and test on another model
+agents/worker.md        the one agent that builds, reviews and tests, each time from a brief
 docs/                   the guide and the picture above
 scenarios/              demos on a sample app
 skills/<name>/
 ├── SKILL.md            what it does, when to use it, and its steps
 └── references/         templates, checklists and commands, read only when a step needs them
-skills/flow/playbooks/  the steps for a feature, a bug fix and a refactoring
+skills/flow/playbooks/  the steps for a feature, a bug fix, a refactoring and an investigation
+skills/flow/references/ how the lead briefs and checks a worker, and the principles for both
 ```
 
 - **The header** has four lines: name, description, argument hint and allowed tools. GitHub shows it as a table. Keep it that short.
 - **The description** says what the skill does, "Use when" and "Not for". Claude reads it in every session to decide when to load the skill. The rest is loaded only when the skill runs.
 - **`allowed-tools`** lets a skill read the files of this plugin without asking you, and gives no other permission. Claude Code may still ask in a session that you continue, and when an agent does the phase. Say yes if the file is in this plugin's folder.
 - **SKILL.md** has an objective, prerequisites, numbered steps, constraints, and a **Reply** line with what to hand back.
+- **A new kind of work is a new skill, not a new agent.** The worker loads the skill that its brief names. Then add a row to the table in `delegating.md`.
 - **Keep it short and in plain words.** Move templates and long tables to `references/`. Leave out what Claude knows anyway and rare side cases: every extra detail is one more thing to misread. Keep the rules that ask for proof.
 - **If you change a file name or a heading,** check the skills that read it.
 
@@ -165,6 +177,6 @@ AI can make mistakes. Read the plans, the code and the reports before you rely o
 
 The text is our own and written for Android. The ideas come from:
 
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT): one front door with playbooks, a review that counts only proven problems, the one fact that makes a change safe, a map for driving the app, and turning repeated corrections into checks. pstack prefers code over plans and rarely stops to ask. We keep the plan and your approval, because that is what a team can review.
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT): one front door with playbooks, a lead that owns the design and hands the work to fresh workers, principles that both follow, a review that counts only proven problems, the one fact that makes a change safe, a map for driving the app, and turning repeated corrections into checks. pstack prefers code over plans and rarely stops to ask. We keep the plan and your approval, because that is what a team can review.
 - [android/skills](https://github.com/android/skills) (Apache 2.0): the layout of the skill files. It covers single Android topics, like edge-to-edge or R8, and works well next to these skills.
 - [mobile-security-skills](https://github.com/dweinstein/mobile-security-skills): the choice of security checks. It goes deeper and also covers iOS.
