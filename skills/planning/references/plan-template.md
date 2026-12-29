@@ -20,8 +20,8 @@ table: # | package | codebase | may change | depends on | done when
 ## Test cases
 table: ID | covers | level | given / when / then | test file
 ## Decisions to check choices you made that the developer may see differently
-## Needs approval     new libraries, build or CI changes, database migrations,
-                      anything hard to undo, or "nothing"
+## Needs approval     new libraries, official Android skills to install, build or CI changes,
+                      database migrations, anything hard to undo, or "nothing"
 ## Risks              the one fact that makes this change safe and how to check it, then what could go wrong
 ````
 

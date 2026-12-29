@@ -94,7 +94,7 @@ Agents that followed the skill files, with an older layout and mostly the same i
 - Designing from a Figma file
 - Recording videos on a device or emulator
 - `android docs` in requirements/planning/security testing, and `android analyze` in review/refactoring/security testing, as part of a live run. We only tried the commands by hand
-- `android preview render --component-tree` / `--daemon`, `android studio` (`analyze-file`, `find-usages`, `find-declaration`, `version-lookup`), `android describe`, `android info`, `android device remote`, and `android screen capture --annotate` + `resolve` in a live run
+- `android preview render --daemon`, `android studio` (`analyze-file`, `find-usages`, `find-declaration`, `version-lookup`), `android describe`, `android info`, `android device remote`, `android skills find`, and `android screen capture --annotate` + `resolve` in a live run
 - The Android CLI with previews in a project with several modules or with Kotlin Multiplatform
 - A big feature with several pull requests in a project with slow builds, so whether the new rules about slow checks really save time
 - Workers on another model than the lead. In demo 22 we named Sonnet for building, but the lead was Sonnet too
