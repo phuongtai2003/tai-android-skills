@@ -17,7 +17,7 @@ In `docs/features/<feature>/`: `test-report.md` (or `test-report-part-<n>.md`) w
 
 - **A device or emulator.** Run `adb devices`. If there is none, start an emulator or ask for a device. If there is still none, run the rest and check that the UI tests compile.
 - **Ask before you use a device that you did not start yourself.** UI tests erase the app's data, and another session may be using it. If the developer said that there is no device, don't use one that shows up later. Use only one (`ANDROID_SERIAL`).
-- **Only if the developer named a model** (`model=<name>`, or in words), run this in the agent `android-sdlc:tester`, as in [running-a-phase-in-an-agent.md](../flow/references/running-a-phase-in-an-agent.md). Otherwise, or if you are that agent, do the work right here and don't ask for a model.
+- **Who does it.** From `flow`, or when the developer named a model (`model=<name>`, or in words), give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
 
 ## Step 1: Run the tests
 

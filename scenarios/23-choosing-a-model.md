@@ -30,10 +30,10 @@ If it asks something: "Go with your recommendation." For a device: start an emul
 
 ## Check
 
-- [ ] Each command starts one subagent, and it runs on the model you chose.
+- [ ] Each command starts one worker, and it runs on the model you chose.
 - [ ] The bug in `Money.kt` is fixed, and all 31 unit tests pass.
 - [ ] Your session doesn't just repeat the report. It says what it checked itself.
-- [ ] Mistakes in the report go back to the subagent before you see the final version.
+- [ ] Mistakes in the report go back to the worker before you see the final version.
 
 ## Worth pointing out
 

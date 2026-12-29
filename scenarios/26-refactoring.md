@@ -25,7 +25,8 @@ If it asks something: "Go with your recommendation."
 ## Check
 
 - [ ] It says that it follows the refactoring playbook, and looks for everyone who uses the class.
-- [ ] It writes tests for `AddExpenseViewModel` first, because there are none, and they pass on the old code. It may need a test library for that, and removes it again afterwards.
+- [ ] It gives the tests and the change to one worker, in that order.
+- [ ] The worker writes tests for `AddExpenseViewModel` first, because there are none, and they pass on the old code. It may need a test library for that, and removes it again afterwards.
 - [ ] After the change the same checks pass, and nothing uses `LiveData` any more.
 - [ ] `conventions.md` no longer says that this class uses `LiveData`. Claude Code asks you before it changes a file in `.claude/`, so say yes.
 - [ ] If it finds something else that is wrong, it only reports it.

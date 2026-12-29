@@ -22,7 +22,7 @@ designed="01 03 05 06"
 built="$designed 11 12"
 case "$number" in
   01)             chain="" ;;
-  02|03|04|19|22|26)
+  02|03|04|19|22|26|28)
                   chain="01" ;;
   05)             chain="01 03" ;;
   06|08)          chain="01 03 05" ;;
@@ -32,7 +32,7 @@ case "$number" in
   09)             chain="01 09-setup" ;;
   11)             chain="$designed" ;;
   12)             chain="$designed 11" ;;
-  13|16)          chain="$built" ;;
+  13|16|29)       chain="$built" ;;
   14)             chain="$built 14-setup" ;;
   15|23)          chain="$built 14-setup 14" ;;
   24)             chain="$built 24-setup" ;;

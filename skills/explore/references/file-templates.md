@@ -34,5 +34,5 @@ Add these lines only if the developer wants them, word for word, because other s
 
 ```
 Features, bugs and refactorings: load the skill `android-sdlc:flow` before you start. When I ask for only one phase, load the `android-sdlc` skill of that phase. "Can we build this?" is `requirements`, "what could this break?" is `review`, and "is it safe?" is `security-testing`. Questions about how code works and one-line changes need no skill.
-Models: plan=opus build=sonnet test=sonnet
+Models: build=sonnet test=sonnet
 ```

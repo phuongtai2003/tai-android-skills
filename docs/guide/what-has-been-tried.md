@@ -2,6 +2,27 @@
 
 All runs used the sample app in [scenarios/](../../scenarios/README.md), without a device unless it says so.
 
+## Version 0.7.0
+
+This version makes your session the lead and gives the work to workers. Run with Sonnet as `claude -p`, once each, except where a run went wrong and was repeated:
+
+| Demo | What happened |
+|---|---|
+| [22](../../scenarios/22-flow.md) feature with money | The lead planned, then four workers built, reviewed, tested and checked security. The review ran with high effort, and the last two ran at the same time. About 6 minutes. The lead changed no file in `app/` |
+| [25](../../scenarios/25-bug-fix.md) bug fix | A failing test first and the right cause. The fix was one line, so the lead made it without a worker. 33 tests pass |
+| [26](../../scenarios/26-refactoring.md) refactoring | One worker ran 6 new tests on the old code, made the change, and ran them again. The lead changed only documents |
+| [27](../../scenarios/27-review.md) review, called directly | Found the planted problem with a failing test, in the session itself and without a worker |
+| [28](../../scenarios/28-lead-delegates.md) lead and workers | Stopped for approval, then one worker built and another tested. The lead wrote only the requirements and the plan |
+| [29](../../scenarios/29-investigation.md) investigation | The right answer, proven with a test across midnight. The test was removed again, and the project was unchanged |
+
+What we changed because a run went wrong:
+
+- `flow` never said at the start what it would do, and told us only after planning that `plan=opus` had no effect. It now writes that first, and asks when you name another model for planning.
+- With "go with your recommendation for every question", it approved its own plan. That answer no longer counts as approval.
+- In demo 22 the lead went on without opening the report of the review. The rule is now clearer, but we have not run it again since.
+
+We did not compare the time with version 0.6.0.
+
 ## Version 0.6.0
 
 Run in live sessions with Sonnet, with the short version of the skills:
@@ -57,7 +78,9 @@ Agents that followed the skill files, with an older layout and mostly the same i
 - Designing from a Figma file
 - Recording screenshots and videos on a device or emulator, and with it the app map
 - A big feature with several pull requests in a project with slow builds, so whether the new rules about slow checks really save time
-- `plan=<model>` together with `test=<model>`
+- Workers on another model than the lead. In demo 22 we named Sonnet for building, but the lead was Sonnet too
+- A plan with work packages, several builders, or a `contract.md` for a server
+- A worker that stops with a question for the developer
 - The rule about asking before using a device
 - The path in `explore` that turns a repeated mistake into a check
 - The `Models:` line in the preferences

@@ -2,13 +2,13 @@
 
 ## On the sample app first
 
-[scenarios/](../../scenarios/README.md) has 27 small demos: what to say, what to answer, and what you should see. One command prepares each of them, and you can run them in any order:
+[scenarios/](../../scenarios/README.md) has 29 small demos: what to say, what to answer, and what you should see. One command prepares each of them, and you can run them in any order:
 
 ```bash
 scenarios/setup.sh 19
 ```
 
-Number 19 takes a small change through the phases one by one in a few minutes. Number 22 does the same with a single command. Numbers 25, 26 and 27 fix a bug, refactor a class and review a risky change.
+Number 19 takes a small change through the phases one by one in a few minutes. Number 22 does the same with a single command. Number 28 shows how the lead gives the work to workers. Numbers 25, 26 and 27 fix a bug, refactor a class and review a risky change.
 
 ## Then on a small feature you know
 

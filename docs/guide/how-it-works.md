@@ -1,5 +1,19 @@
 # How it works
 
+## Who does what
+
+`flow` makes your session the lead. It writes the requirements, the design and the plan, asks you what only you can answer, and gives the rest to workers. A worker is a separate conversation that starts empty. It gets a brief, does one piece of work, and hands back a short report. The lead reads the result itself before it tells you anything.
+
+| Why | |
+|---|---|
+| **The lead stays clear** | Build logs and opened files stay with the worker, so a long feature doesn't fill up your session |
+| **Fresh eyes** | Whoever wrote the code never reviews or tests it |
+| **Cheaper building** | Workers can use another [model](models.md) than the lead |
+
+Starting empty has a price: a worker has to read again what the lead knows already. So there are few workers with a lot to do each, usually one that builds and one for each check. The brief gives them exact files and commands, and an edit of a few lines the lead makes itself. [delegating.md](../../skills/flow/references/delegating.md) has the brief and the rules, and [principles.md](../../skills/flow/references/principles.md) what lead and workers both follow.
+
+If you call a skill yourself, like `/android-sdlc:testing`, your session does the work without a worker, unless you name a model or it would review its own code.
+
 ## What ties the phases together
 
 - **Acceptance criteria.** `requirements` numbers them `AC-1`, `AC-2` and so on. The plan, the tests and the test report all use the same numbers, so you can follow one criterion from idea to evidence.
@@ -21,13 +35,14 @@ your-android-project/
         ├── design.md         optional
         ├── parts.md          optional
         ├── plan.md           or plan-part-1.md, plan-part-2.md, ...
+        ├── contract.md       only when the app needs something new from a server
         ├── review.md         optional
         ├── test-report.md    or test-report-part-1.md, ...
         ├── security-report.md  or security-report-part-1.md, ...
         └── evidence/         screenshots, videos, logs
 ```
 
-A bug fix or a refactoring leaves no files of its own. You get the change, its tests, and a report in the chat.
+A bug fix, a refactoring or an investigation leaves no files of its own. You get the change, its tests, and a report in the chat.
 
 ## You don't always need every phase
 
@@ -39,7 +54,7 @@ A bug fix or a refactoring leaves no files of its own. You get the change, its t
 | Normal feature | requirements, clarification, design, planning, implementation, testing, security testing |
 | Big feature | all of them, then planning to security testing again for each part |
 | Risky change of any size | the same, plus review before testing |
-| Bug or refactoring | none of them, use the playbook in `flow` |
+| Bug, refactoring or a question that needs proof | none of them, use the playbook in `flow` |
 | Typo or one-line fix | none, just ask for it |
 
 ## Where the time goes

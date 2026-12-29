@@ -1,6 +1,6 @@
 # Scenarios
 
-Twenty-seven small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
+Twenty-nine small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
 
 | # | Skill | Setup |
 |---|---|---|
@@ -31,6 +31,8 @@ Twenty-seven small demos of the skills, all on the same sample app. Each one sta
 | [25](25-bug-fix.md) | flow, fixing a bug | 12, then 25-setup |
 | [26](26-refactoring.md) | flow, refactoring | 01 |
 | [27](27-review.md) | review, a small change that breaks something else | 12, then 27-setup |
+| [28](28-lead-delegates.md) | flow, the lead gives the work to workers | 01 |
+| [29](29-investigation.md) | flow, a question that needs proof | 12 |
 
 **Setup** is where the scenario starts. "03" means the project looks as it did at the end of scenario 03. "baseline" is the untouched sample app. "09-setup" is something extra that we add, such as a second feature or a bug.
 
