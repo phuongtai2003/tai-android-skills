@@ -1,19 +1,13 @@
 # Template for `parts.md`
 
-Repeat the last block for each part.
-
 ```
 # <Feature> parts
 
-## Overview
-table: part | goal | depends on | size (S, M or L) | status (To do, In progress, Done)
+table: part | goal in one sentence | completes (AC-1, AC-4) | depends on | status (To do, In progress, Done)
 
-## Part 1: <name>
-Goal:            one sentence
-Build:           what is included
-Leave out:       what a later part will do
-Touches:         modules or areas
-Completes:       AC-1, AC-4
-Hidden by:       flag or other way, or "nothing to hide"
-Done when:       what you can see or run
+## Part 2: <name>
+Two to five lines: what it builds, what it leaves for later, what hides it from users,
+what to try early, and what its plan must decide
 ```
+
+Only parts that are not built yet have a section. When a part is done, its row stays and its section goes.

@@ -24,8 +24,9 @@ Start an emulator first if you have one. Otherwise say: "I can't connect a devic
 
 ## Check
 
-- [ ] `docs/features/expense-export/test-report.md` gives each criterion a result: PASS, FAIL, INCONCLUSIVE or NOT RUN.
-- [ ] `docs/features/expense-export/evidence/` holds what is behind the results: logs, and with a device also screenshots and videos.
+- [ ] The reply is a text for the pull request. It gives each criterion a result: PASS, FAIL, INCONCLUSIVE or NOT RUN. Criteria with the same result and proof share a row.
+- [ ] With a device, `docs/features/expense-export/evidence/` holds screenshots, and no logs of tests that passed.
+- [ ] "Checks" at the end of `plan.md` has the verdict.
 - [ ] Without a device, nothing the user taps is a PASS, and the verdict is "Not ready". The sample app can't render previews, so how the screens look isn't a PASS either.
 
 ## Worth pointing out

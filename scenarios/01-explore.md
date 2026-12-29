@@ -25,7 +25,7 @@ If it asks who the preferences are for: "The whole team."
 ## Check
 
 - [ ] `docs/project-overview.md` has a module diagram and follows the expense list from screen to data.
-- [ ] `.claude/rules/conventions.md` is short, and its rules name an example file.
+- [ ] `.claude/rules/conventions.md` is short, and names one feature that new code should copy.
 - [ ] `.claude/rules/preferences.md` holds the two preferences.
 - [ ] It noticed that `AddExpenseViewModel` still uses `LiveData`, and did not change the code.
 

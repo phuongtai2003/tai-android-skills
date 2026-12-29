@@ -11,7 +11,7 @@ Work out what a feature does, whether this project can have it, and with which t
 
 ## Objective
 
-`docs/features/<feature>/requirements.md`, readable in five minutes, without code.
+`docs/features/<feature>/requirements.md`, readable in a few minutes, without code.
 
 If the file already exists, edit only what the change touches, and correct old decisions that it overrules. Keep the status `Clarified` unless a new question opens, and name the files and code that no longer match.
 
@@ -23,7 +23,7 @@ Read what the developer gives, the project rules, and the code this feature touc
 
 The flow is what the user does: the main path, then errors, empty and cancelled. Number the criteria `AC-1`, `AC-2` and so on, and never reuse a number. Each one can be answered with yes or no:
 
-- Good: "AC-2 Given no internet, when the user taps Export, then an offline message with a Retry button appears and no file is created."
+- Good: "**AC-2** Without internet, Export shows an offline message with Retry and creates no file."
 - Bad: "Export should handle errors well."
 
 ## Step 3: Check feasibility
@@ -38,6 +38,6 @@ Prefer what the project uses. When there is a real choice, recommend one. When A
 
 ## Step 5: Write the file
 
-Use [references/requirements-template.md](references/requirements-template.md). What nobody said and the code doesn't show goes under "Assumptions".
+Use [references/requirements-template.md](references/requirements-template.md), and keep it short as in [short-docs.md](../flow/references/short-docs.md). What nobody said and the code doesn't show goes under "Assumptions".
 
 **Reply:** answers to the developer's own questions first, then the verdict, the biggest risk and the top open questions. The next phase is `clarification`. If the change is small and the developer says it is clear, set the status to `Clarified` and go to `planning`.

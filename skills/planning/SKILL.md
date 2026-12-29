@@ -17,7 +17,7 @@ If the plan already exists, keep the ticks, add steps for what changed, and set 
 
 ## Step 1: Read
 
-- **`requirements.md`, and `design.md` if it exists.** Settle open questions that would change the plan. For one part, read only what `parts.md` and the reports of earlier parts say about it.
+- **`requirements.md`, and `design.md` if it exists.** Settle open questions that would change the plan. For one part, read only what `parts.md` and the plans of earlier parts say about it.
 - **The code you will change,** who calls it, and the closest existing feature to copy. Every file name in the plan is one you saw, or is marked as new.
 
 ## Step 2: Shape the solution
@@ -32,15 +32,15 @@ When you are not sure about an Android API or library version, look it up with `
 
 ## Step 3: Write the plan
 
-Use [references/plan-template.md](references/plan-template.md).
+Use [references/plan-template.md](references/plan-template.md), and keep it short as in [short-docs.md](../flow/references/short-docs.md).
 
 - **Steps** are small, name their files, and leave the project building with tests passing.
 - **A step's check** is the fastest command that proves it, usually the tests of one module. Don't put checks of the whole project, release builds or device tests into steps. `testing` and `security-testing` run those once, at the end.
 - **Pull requests** are as few as a reviewer can still read.
 - **Work packages** say who may change which files, so that a worker can be briefed from the plan. Only a plan with several pull requests or codebases needs them. Two packages never change the same file at the same time.
-- **Test cases** cover every criterion at the cheapest level that proves it: unit, preview, UI, e2e, and manual only for what code can't check. A preview proves how a state looks, without a device. If the project can't render one yet, put `ui-tooling` under "Needs approval". If a matching official Android skill exists and is not installed yet, put it under "Needs approval" too so the builder can use it once approved.
-- **It is enough on its own.** The workers who build and test read only the plan and the code, so copy the text of each criterion, and give each step its texts and limits.
-- **It is short.** Every agent reads it, so stay under 30 KB. Leave out what the code shows and code beyond signatures.
+- **Test cases** cover every criterion once, at the cheapest level that proves it, out of those that the project uses: unit, preview or screenshot, UI, e2e, and manual only for what code can't check. An e2e test is only for a journey that nothing cheaper proves. If the project has no tool for one, plan a check by hand, or put the tool under "Needs approval". A preview proves how a state looks, without a device, but only together with a unit test that the app gets into that state. If the project can't render one yet, put `ui-tooling` under "Needs approval". If a matching official Android skill exists and is not installed yet, put it under "Needs approval" too so the builder can use it once approved.
+- **Short plans still prove everything.** Go through each criterion word by word. If it says that something changes, loads or fails, a test case shows exactly that. Never leave a part out because the code is simple or already there.
+- **It is enough without this chat.** The workers who build and test read only `requirements.md`, the plan and the code. Give each step what they can't find there, like its texts and limits.
 
 ## Constraints
 

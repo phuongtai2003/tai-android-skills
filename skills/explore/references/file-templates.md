@@ -6,9 +6,9 @@
 # <Project> overview
 What the app does            two or three lines
 Modules                      Mermaid diagram, plus one line per module
-Tech stack                   table: area | library | version
-How one feature works        the reference feature, step by step, with file paths
+How one feature works        the reference feature in about five steps, with file names
 Where to find things         table: "I want to change..." | go to
+Testing strategy             table: what is tested | tool | where. Then what is not tested, and why
 Known gaps                   inconsistencies, unverified commands, open questions
 ```
 
@@ -16,9 +16,9 @@ Known gaps                   inconsistencies, unverified commands, open question
 
 ```
 # Conventions
-Commands                     build, unit test, UI test, lint
-Architecture                 layers, what may depend on what, reference feature
-Code                         naming, folders and packages, state, DI, errors, navigation, threading, strings, theme
+Commands                     table: build, unit test, UI test, lint, and what to run before a change is done
+Architecture                 layers, what may depend on what, folders, the reference feature to copy
+Code                         naming, state, DI, errors, navigation, threading, strings, theme
 Tests                        frameworks, location, naming, fakes or mocks
 Avoid                        old patterns that new code must not copy
 ```
