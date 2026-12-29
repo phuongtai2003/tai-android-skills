@@ -2,6 +2,22 @@
 
 All runs used the sample app in [scenarios/](../../scenarios/README.md), without a device unless it says so.
 
+## Version 0.8.0
+
+This version uses the Android CLI when it is installed. Run with Sonnet as `claude -p`, with Android CLI 1.1:
+
+| Demo | What happened |
+|---|---|
+| [28](../../scenarios/28-lead-delegates.md) lead and workers, without a device | The plan asked for `ui-tooling`. The builder, the tester and the lead opened the previews. 3 of 4 criteria are a PASS, seen in a preview. With version 0.7.0 it was none of 4. The last one needs a device, and the report says so |
+| [13](../../scenarios/13-testing.md) testing, on an emulator | All 19 criteria in about 5 minutes: 16 PASS, 3 INCONCLUSIVE. It opened its screenshots, and found that 2 of the 8 UI tests have a mistake. It tapped with `adb`, because our test setup had blocked a command of the Android CLI |
+| 13 again, four criteria | It tapped by text with the Android CLI and read the layout after each tap. A phone was connected too, and no command went to it |
+
+What we learned about the Android CLI by trying it:
+
+- A preview that fails to render still writes an image. The exit code is 1.
+- A tap on a disabled button is reported as a success.
+- `android emulator create` failed with a network error while it downloaded a system image. `avdmanager` with an image that was already there worked.
+
 ## Version 0.7.0
 
 This version makes your session the lead and gives the work to workers. Run with Sonnet as `claude -p`, once each, except where a run went wrong and was repeated:
@@ -76,7 +92,9 @@ Agents that followed the skill files, with an older layout and mostly the same i
 ## Not tried yet
 
 - Designing from a Figma file
-- Recording screenshots and videos on a device or emulator, and with it the app map
+- Recording videos on a device or emulator
+- `android docs` in planning and `android analyze` in security testing, as part of a live run. We only tried the commands by hand
+- The Android CLI with previews in a project with several modules or with Kotlin Multiplatform
 - A big feature with several pull requests in a project with slow builds, so whether the new rules about slow checks really save time
 - Workers on another model than the lead. In demo 22 we named Sonnet for building, but the lead was Sonnet too
 - A plan with work packages, several builders, or a `contract.md` for a server

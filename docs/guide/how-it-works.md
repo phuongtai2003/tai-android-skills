@@ -75,6 +75,22 @@ What you can do yourself:
 - **Skip the review when you are in a hurry.** Say "skip the review". It took 5 to 9 minutes on the sample app, but it also found bugs that testing missed.
 - **Look at your own rules.** A line like "run the full check for every pull request" in your preferences wins over these skills.
 
+## With the Android CLI
+
+If Google's `android` command is installed, the skills use it. Without it they use `adb`, and everything else stays the same.
+
+| Phase | What it adds |
+|---|---|
+| planning | Looks up Android APIs in the current official documentation |
+| implementation, testing | Renders Compose previews to images without a device, and opens them |
+| testing | Starts an emulator without a window, and taps by text instead of by position |
+| security testing | Lists the permissions in the finished APK, and says whether R8 ran |
+
+- **A preview can prove how a screen looks,** together with a unit test that the app reaches that state. The report then says "seen in a preview". Taps, scrolling and navigation still need a device.
+- **Previews need `androidx.compose.ui:ui-tooling`** in debug builds. If your project doesn't have it, the plan asks you first.
+- **The first use downloads a lot:** about 280 MB for previews and 80 MB for the APK check.
+- **It sends usage data to Google:** which commands and options run, not your code, paths or names. To turn that off, write `--no-metrics` in the file `~/.androidrc`.
+
 ## How new code is organized
 
 Two short files tell the AI how to write code when your own rules don't say it: [organizing files](../../skills/implementation/references/organizing-files.md), so that a big feature gets subfolders instead of one long list of files, and [clean code](../../skills/implementation/references/clean-code.md). `planning` already decides where each new file goes, so you can correct it before anything is built.

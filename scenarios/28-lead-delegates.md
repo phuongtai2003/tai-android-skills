@@ -23,6 +23,7 @@ Then run the two commands that the script prints.
 - If it asks something: "Go with your recommendation."
 - The plan is ready for review: read it, then say "Approved."
 - If it asks for a device and you have none: "I can't connect one."
+- If you have the [Android CLI](../docs/guide/how-it-works.md#with-the-android-cli), the plan asks for the library `ui-tooling`. Say yes, and the test report shows the title in a preview, without a device.
 
 ## Check
 

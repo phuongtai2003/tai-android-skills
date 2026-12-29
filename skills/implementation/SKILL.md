@@ -28,9 +28,9 @@ Problems from a review, test report or security report come first. Otherwise sta
 2. **Write the smallest code that makes it pass,** clean and in the right place: follow [references/clean-code.md](references/clean-code.md) and [references/organizing-files.md](references/organizing-files.md).
 3. **Run the step's check, then tick the step.** Check only the module you changed, not the whole project. If the check could not run, leave it unticked and write down why.
 
-## Step 3: Write the UI and e2e tests
+## Step 3: Look at the UI, then write its tests
 
-Make sure they compile, and list them as "not run". `testing` runs them once, for the whole feature. If a step can't be built without a device, use only one that you started yourself or that the developer named.
+If the project can render previews, write one for each new or changed state of a screen, render it as in [android-cli.md](../testing/references/android-cli.md), and open the image. Fix what looks wrong. Then write the UI and e2e tests. Make sure they compile, and list them as "not run". `testing` runs them once, for the whole feature. If a step can't be built without a device, use only one that you started yourself or that the developer named.
 
 ## Step 4: Check once at the end
 
