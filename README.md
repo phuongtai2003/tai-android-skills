@@ -6,7 +6,7 @@ An AI that starts coding straight away guesses: what the feature should do, how 
 
 ## Install
 
-You need [Claude Code](https://code.claude.com/docs).
+You need [Claude Code](https://code.claude.com/docs). The [Android CLI](https://developer.android.com/tools/agents/android-cli) is optional, but the skills can show you more with it, like [how a screen looks without a device](docs/guide/how-it-works.md#with-the-android-cli).
 
 ```bash
 claude plugin marketplace add phuongtai2003/tai-android-skills

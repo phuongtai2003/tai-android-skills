@@ -73,7 +73,7 @@ You need Claude Code, git, JDK 17 or newer, and the Android SDK with platform 37
 
 - **Your result will differ in the details.** Claude writes new text each time. The checks in each file are what should hold every time.
 - **The starting points are real.** They were saved from actual runs of the skills, then cleaned of paths from our computer. The setups for 09, 10, 14, 20, 21, 24, 25 and 27 were written by hand.
-- **What we have run.** All scenarios except 08, without a device. 08 needs a Figma file. [What has been tried](../docs/guide/what-has-been-tried.md) says more.
+- **What we have run.** All scenarios except 08, without a device, and 13 also on an emulator. 08 needs a Figma file. [What has been tried](../docs/guide/what-has-been-tried.md) says more.
 
 ## Folders
 

@@ -8,6 +8,9 @@ grep -B4 'category="Security' <module>/build/reports/lint-results-release.xml
 # The manifest with everything the libraries added
 find . -path '*merged_manifest/release*' -name AndroidManifest.xml
 
+# With the Android CLI: the permissions in the finished APK, and whether R8 ran
+android analyze --analysis=permissions,optimization <the release .apk>
+
 # All libraries that go into the release
 ./gradlew <module>:dependencies --configuration releaseRuntimeClasspath
 
@@ -15,8 +18,8 @@ find . -path '*merged_manifest/release*' -name AndroidManifest.xml
 curl -s https://api.osv.dev/v1/query -d '{"package":{"ecosystem":"Maven","name":"<group>:<artifact>"},"version":"<version>"}'
 
 # On a device, with a debug build: what the app wrote to the log and to its own files
-adb logcat -d --pid="$(adb shell pidof -s <app id>)"
-adb shell run-as <app id> ls -R .
+adb -s <device> logcat -d --pid="$(adb -s <device> shell pidof -s <app id>)"
+adb -s <device> shell run-as <app id> ls -R .
 ```
 
 If the project has its own scanner, for libraries or for secrets, use that too. Never send the names of internal libraries to a public service.
