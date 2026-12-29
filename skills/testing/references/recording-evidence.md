@@ -7,7 +7,7 @@ E=docs/features/<feature>/evidence && mkdir -p "$E"
 D=<the device from adb devices>
 
 # How a state looks, without a device: see android-cli.md
-android preview render :app --fqn=<preview> --output="$E"
+android preview render <target> --fqn=<preview> --output="$E" --component-tree
 
 # Screenshot. Without the Android CLI: adb -s $D exec-out screencap -p > "$E/AC-1-success.png"
 android screen capture --device=$D -o "$E/AC-1-success.png"

@@ -28,7 +28,7 @@ Name the data first: types that can't hold an impossible combination, and one ow
 
 **Settle the contract first** when the app needs something from a server that doesn't exist yet. Write `contract.md` next to the plan: endpoints, fields with their types, errors, and one example each. The app is then built against a fake that follows it.
 
-When you are not sure about an Android API, look it up with `android docs search "<words>"` and `android docs fetch <kb:// address>`, or on developer.android.com. When something else is unknown, answer it with one short experiment outside the app's code. Stop as soon as you have the answer, because planning is not building. What takes longer goes under "Risks" and becomes the first step.
+When you are not sure about an Android API or library version, look it up with `android docs search "<words>"`, `android docs fetch <kb:// address>`, or `android studio version-lookup` (see [android-cli.md](../testing/references/android-cli.md)), or on developer.android.com. When something else is unknown, answer it with one short experiment outside the app's code. Stop as soon as you have the answer, because planning is not building. What takes longer goes under "Risks" and becomes the first step.
 
 ## Step 3: Write the plan
 

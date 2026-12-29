@@ -81,10 +81,12 @@ If Google's `android` command is installed, the skills use it. Without it they u
 
 | Phase | What it adds |
 |---|---|
-| planning | Looks up Android APIs in the current official documentation |
-| implementation, testing | Renders Compose previews to images without a device, and opens them |
-| testing | Starts an emulator without a window, and taps by text instead of by position |
-| security testing | Lists the permissions in the finished APK, and says whether R8 ran |
+| explore | Inspects SDK/device readiness (`info`, `sdk list`) and maps modules, variants and artifact paths (`describe`) |
+| requirements, planning | Looks up Android APIs in the current official documentation (`docs`) and checks current library versions (`studio version-lookup`) |
+| implementation | Runs fast file-level compiler/lint checks when Android Studio is open (`studio analyze-file`), and renders Compose previews with `--component-tree` and `--daemon` |
+| review, refactoring, investigation | Finds semantic callers and declarations across Kotlin, Java and XML when Android Studio is open (`studio find-usages`, `find-declaration`), and checks R8 optimization on release artifacts (`analyze`) |
+| testing, bug fix | Starts a headless emulator (or remote device), deploys with fast delta install (`install`/`run`), taps by text or annotated screenshots (`input`, `screen capture --annotate` + `resolve`), inspects layouts (`layout --flat`/`--full`), and renders previews with `--component-tree` |
+| security testing | Inspects permissions, manifest config and R8 optimization in `.apk`, `.aab` or `.aar` artifacts (`analyze`), and verifies SDK-level security defaults (`docs`) |
 
 - **A preview can prove how a screen looks,** together with a unit test that the app reaches that state. The report then says "seen in a preview". Taps, scrolling and navigation still need a device.
 - **Previews need `androidx.compose.ui:ui-tooling`** in debug builds. If your project doesn't have it, the plan asks you first.

@@ -15,7 +15,7 @@ In `docs/features/<feature>/`: `test-report.md` (or `test-report-part-<n>.md`) w
 
 ## Prerequisites
 
-- **A device or emulator.** Run `adb devices`. If there is none, start an emulator or ask for a device. If there is still none, run the rest, check that the UI tests compile, and render previews of the changed screens.
+- **A device or emulator.** Run `adb devices`. If there is none, start an emulator, ask about a remote device (`android device remote` when signed in), or ask for a device. If there is still none, run the rest, check that the UI tests compile, and render previews of the changed screens.
 - **Ask before you use a device that you did not start yourself.** UI tests erase the app's data, and another session may be using it. If the developer said that there is no device, don't use one that shows up later. Use only one (`ANDROID_SERIAL`).
 - **Who does it.** From `flow`, or when the developer named a model (`model=<name>`, or in words), give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
 
@@ -29,7 +29,7 @@ Take the criteria and test cases from the plan. This is the one time that everyt
 
 ## Step 2: Use the app like a user
 
-Start from `docs/app-map.md` if it exists. Read [references/android-cli.md](references/android-cli.md) first: it taps by text instead of by position, and says how to check what a tap did. Walk through each criterion, the unhappy paths too, and record it as in [references/recording-evidence.md](references/recording-evidence.md). Without a device, do this with previews for what they can show. Open every screenshot and check that it shows what you say. Write what you learned about using the app into the map, with [references/app-map-template.md](references/app-map-template.md).
+Start from `docs/app-map.md` if it exists. Read [references/android-cli.md](references/android-cli.md) first: it taps by text instead of by position, falls back to annotated screenshots for WebViews or custom views, and says how to check what a tap did (`layout --flat` or `--full`). Walk through each criterion, the unhappy paths too, and record it as in [references/recording-evidence.md](references/recording-evidence.md). Without a device, do this with previews and their `--component-tree` for what they can show. Open every screenshot and check that it shows what you say. Write what you learned about using the app into the map, with [references/app-map-template.md](references/app-map-template.md).
 
 ## Step 3: Give each criterion one result
 

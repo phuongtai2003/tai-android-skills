@@ -2,7 +2,7 @@
 name: requirements
 description: Turn a feature idea, ticket or spec for an Android app into clear requirements with acceptance criteria and a feasibility check. Use when the developer describes a new feature, changes what a feature should do, or asks whether something can be built and with which technology. Not for bugs or refactoring.
 argument-hint: "[feature description, ticket or file]"
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # Requirements
@@ -30,11 +30,11 @@ The flow is what the user does: the main path, then errors, empty and cancelled.
 
 Does the data exist? Do Android and Google Play allow it? Does it break stored data or other screens? Must something else exist first?
 
-Take proof from the code or the official page itself, not from memory. Mark the rest "not checked". The verdict is **feasible**, **feasible if** (what must happen first), or **not feasible** (why, and the closest thing that is).
+Take proof from the code, the official Android docs (`android docs search` and `android docs fetch`, see [android-cli.md](../testing/references/android-cli.md)), or the official page itself, not from memory. Mark the rest "not checked". The verdict is **feasible**, **feasible if** (what must happen first), or **not feasible** (why, and the closest thing that is).
 
 ## Step 4: Choose the tech
 
-Prefer what the project uses. When there is a real choice, recommend one. Mark every new library, because the developer must approve it.
+Prefer what the project uses. When there is a real choice, recommend one. When Android Studio is open, check current versions with `android studio version-lookup` instead of guessing. Mark every new library, because the developer must approve it.
 
 ## Step 5: Write the file
 

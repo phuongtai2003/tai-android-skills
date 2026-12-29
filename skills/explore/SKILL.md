@@ -2,7 +2,7 @@
 name: explore
 description: Learn an Android project and write down its rules, so that every later session follows them. Use when someone is new to a project, wants project rules or a preference written down, or keeps correcting the same mistake. Not for a question about a single class or feature.
 argument-hint: "[area to focus on, or a preference to add]"
-allowed-tools: Read(/${CLAUDE_SKILL_DIR}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # Explore
@@ -25,13 +25,13 @@ Two cases are shorter:
 ## Step 1: Read
 
 1. The docs and rules that already exist.
-2. The Gradle files and version catalog: modules, SDK versions, main libraries.
+2. The Gradle files and version catalog: modules, SDK versions, main libraries. When the Android CLI is installed (see [android-cli.md](../testing/references/android-cli.md)), run `android info` and `android describe` to see SDK/device readiness, modules, variants and artifact paths.
 3. One typical, recent feature, from the UI to the data. It becomes the reference feature that new code copies.
 4. Several examples of each pattern: naming, packages, state, dependency injection, errors, navigation, tests. One example is not a convention.
 
 ## Step 2: Run the commands
 
-Build, unit tests, lint. Write down the ones that work. Mark the others "not verified".
+Build, unit tests, lint. Write down the ones that work. If a build fails because an SDK component is missing, check `android sdk list` and note what is missing. Mark the others "not verified".
 
 ## Step 3: Ask what the code can't tell you
 

@@ -25,4 +25,4 @@
 | Passwords, cards or health data on screen | The screen blocks screenshots (`FLAG_SECURE`) |
 | Analytics or ads | Nothing is collected before the user agrees |
 
-Check what the project's min and target SDK already do before you call something a problem.
+Check what the project's min and target SDK already do before you call something a problem (look up API-level defaults with `android docs search` when unsure).
