@@ -30,10 +30,12 @@ Official Android skills cover specific APIs and domains (such as on-device AI / 
 ```bash
 android skills list
 android skills find "genai"                   # search by API or topic keyword
-android skills add <skill-id>                 # only after the developer approves
+android skills add --agent=claude-code --project=<project folder> <skill-id>   # only after the developer approves
 ```
 
 - **Suggest matching skills to the developer; don't install them without approval.**
+- **Read the description before you suggest one.** The search is loose: `wear` also finds a skill for TV.
+- **Always name the agent and the project.** Without them, the skill is installed for every agent on the computer. The name is `claude-code`; `claude` fails.
 
 ## See a screen without a device
 
@@ -46,7 +48,7 @@ android preview render :app --fqn=com.example.HomePreviewsKt.EmptyPreview --outp
 
 - **It needs a `@Preview`** that calls the real screen with a fixed state, and `androidx.compose.ui:ui-tooling` as a `debugImplementation`. That is a new library if the project doesn't have it, so it needs approval.
 - **Check the exit code, then open the image.** A render that fails writes a PNG too.
-- **`--component-tree`** writes a companion JSON with bounds, `sourceLocation`, `semantics` (`text`, `contentDescription`, `role`, `testTag`, `disabled`), `modifiers` (`padding`, `size`, `clickable`), and any extracted non-default `parameters` (themed text color and font size are often omitted). Use it to check structure, states and accessibility (for example, clickable items without `contentDescription` or text). Add `--no-image` for a fast tree-only check.
+- **`--component-tree`** writes a companion JSON with bounds, `sourceLocation`, `semantics` (`text`, `contentDescription`, `role`, `testTag`, `disabled`), `modifiers` (`padding`, `size`, `clickable`), and any extracted non-default `parameters` (text color and font size are often missing, so look at the image for those). Use it to check structure, states and accessibility (for example, clickable items without `contentDescription` or text). Add `--no-image` for a fast tree-only check.
 - **`--daemon`** keeps the renderer warm for 10 minutes of idle time so repeated renders while editing are faster. Stop it early with `android preview release` if needed.
 - **`@Preview(fontScale = 2f)`** shows large text.
 - **It shows how one state looks.** Taps, scrolling, navigation, animation and real data need a device.
