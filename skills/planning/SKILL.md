@@ -22,7 +22,7 @@ If the plan already exists, keep the ticks, add steps for what changed, and set 
 
 ## Step 2: Shape the solution
 
-Name the data first: types that can't hold an impossible combination, and one owner for each piece of state. Then decide which layer owns what, how errors reach the user, and what survives rotation and app kill. Place the new files with [organizing-files.md](../implementation/references/organizing-files.md), because the builder uses the paths of the plan.
+Name the data first: types that can't hold an impossible combination, and one owner for each piece of state. Then decide which layer owns what, how errors reach the user, and what survives rotation and app kill, with [android-practices.md](../flow/references/android-practices.md) where the project has no rule. Place the new files with [organizing-files.md](../implementation/references/organizing-files.md), because the builder uses the paths of the plan.
 
 **Compare two shapes.** Sketch a second one that really differs, for example in who owns the state or where the work happens, and write how a caller would use each. Take the one where callers need to know less, and say in the plan why the other lost. A small change that copies an existing pattern needs only one.
 
@@ -44,7 +44,7 @@ Use [references/plan-template.md](references/plan-template.md), and keep it shor
 
 ## Constraints
 
-- **Only the developer can approve,** and only after they could read the plan. Change it until they do, then set the status to `Approved`.
+- **Only the developer can approve,** and only after they could read the plan. The one exception is `plans=safe` in `orchestrator`. Change it until they do, then set the status to `Approved`.
 - **No production code** in this phase.
 
 **Reply:** the decisions most worth checking, and the question whether the plan is approved. The next phase is `implementation`.

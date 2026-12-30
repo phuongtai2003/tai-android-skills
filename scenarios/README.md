@@ -1,6 +1,6 @@
 # Scenarios
 
-Twenty-nine small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
+Thirty-two small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
 
 | # | Skill | Setup |
 |---|---|---|
@@ -33,6 +33,9 @@ Twenty-nine small demos of the skills, all on the same sample app. Each one star
 | [27](27-review.md) | review, a small change that breaks something else | 12, then 27-setup |
 | [28](28-lead-delegates.md) | flow, the lead gives the work to workers | 01 |
 | [29](29-investigation.md) | flow, a question that needs proof | 12 |
+| [30](30-orchestrator.md) | orchestrator, a big feature becomes tickets | 01, then 09-setup |
+| [31](31-worker-questions.md) | flow, the lead answers a worker's questions | 01 |
+| [32](32-approver.md) | approver, stopping a change with major problems | 12, then 24-setup |
 
 **Setup** is where the scenario starts. "03" means the project looks as it did at the end of scenario 03. "baseline" is the untouched sample app. "09-setup" is something extra that we add, such as a second feature or a bug.
 
@@ -60,7 +63,7 @@ Every copy is its own git repository, and the starting point is committed. So af
 | 5 minutes | 19, the whole life cycle on a small change |
 | 10 minutes | 22, the same with a single command |
 | 15 minutes | 01, 03, 05, 11, then 14 |
-| Doubters in the room | 04 says no, 10 skips a phase, 14 finds a bug, 24 finds security problems, 27 breaks a change that passes all tests |
+| Doubters in the room | 04 says no, 10 skips a phase, 14 finds a bug, 24 finds security problems, 32 stops a merge, 27 breaks a change that passes all tests |
 | A team that already has a product | 02, 16, 17, 20, 25, 26 |
 
 ## The sample app
@@ -72,7 +75,7 @@ You need Claude Code, git, JDK 17 or newer, and the Android SDK with platform 37
 ## Good to know
 
 - **Your result will differ in the details.** Claude writes new text each time. The checks in each file are what should hold every time.
-- **The starting points are real.** They were saved from actual runs of the skills, then cleaned of paths from our computer. The setups for 09, 10, 14, 20, 21, 24, 25 and 27 were written by hand, and so was the open step in the plan of 15. The plans are from before version 0.10.0, so they are longer than what you get now.
+- **The starting points are real.** They were saved from actual runs of the skills, then cleaned of paths from our computer. The setups for 09 (also used by 30), 10, 14, 20, 21, 24, 25 and 27 were written by hand, and so was the open step in the plan of 15. The plans are from before version 0.10.0, so they are longer than what you get now.
 - **What we have run.** All scenarios except 08, without a device, and 13 also on an emulator. 08 needs a Figma file. [What has been tried](../docs/guide/what-has-been-tried.md) says more.
 
 ## Folders

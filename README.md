@@ -1,6 +1,6 @@
 # Tai Android Skills
 
-Eleven [Claude Code](https://code.claude.com/docs) skills that take Android work from an idea to tested code. You approve the plan before anything is built, and you get proof instead of "it should work".
+Thirteen [Claude Code](https://code.claude.com/docs) skills that take Android work from an idea to tested code. You approve the plan before anything is built, and you get proof instead of "it should work".
 
 ## Install
 
@@ -28,7 +28,15 @@ Run `/android-sdlc:explore` once in your project. Then use `flow` for everything
 /android-sdlc:flow Move AddExpenseViewModel from LiveData to StateFlow. It must behave the same.
 ```
 
-Your session is the lead: it plans, asks you and checks. Fresh [workers](agents/worker.md) build, review and test, on [another model](docs/guide/models.md) if you like. It stops for your questions, your approval, and nothing else.
+For a big feature or a whole project, use `orchestrator`. It agrees with you on the parts, creates a ticket for each, and works through them:
+
+```text
+/android-sdlc:orchestrator Monthly budgets for each category, with a warning at 80%.
+/android-sdlc:orchestrator continue
+/android-sdlc:orchestrator status
+```
+
+Your session is the lead: it plans, answers the workers' technical questions, asks you the rest, and checks. Fresh [workers](agents/worker.md) build, review and test, on [another model](docs/guide/models.md) if you like. It stops for your questions, your approval, and nothing else.
 
 ## Skills
 
@@ -36,6 +44,7 @@ Your session is the lead: it plans, asks you and checks. Fresh [workers](agents/
 
 | Skill | What it does | You get |
 |---|---|---|
+| [orchestrator](skills/orchestrator/SKILL.md) | Coordinates a project: parts, tickets, order, and what needs you | Tickets, and a change ready to merge for each |
 | [flow](skills/flow/SKILL.md) | Leads a feature, a bug fix, a refactoring or an investigation | The result and its proof |
 | [explore](skills/explore/SKILL.md) | Learns your project and writes down its rules | `project-overview.md`, `.claude/rules/` |
 | [requirements](skills/requirements/SKILL.md) | Turns an idea into criteria, and checks if it can be built | `requirements.md` |
@@ -47,13 +56,14 @@ Your session is the lead: it plans, asks you and checks. Fresh [workers](agents/
 | [review](skills/review/SKILL.md) | Optional: tries to break a risky change | Text for the PR, a failing test for each problem |
 | [testing](skills/testing/SKILL.md) | Proves each criterion | Text for the PR, screenshots |
 | [security-testing](skills/security-testing/SKILL.md) | Looks for common security and privacy mistakes | Text for the PR |
+| [approver](skills/approver/SKILL.md) | Rates the risk of a change before it is merged | Reject, approve, or merge, as far as you allow it |
 
 Documents are [short on purpose](skills/flow/references/short-docs.md), and reports are no files.
 
 ## More
 
 - [How it works](docs/guide/how-it-works.md), [models](docs/guide/models.md), and [a first run on your project](docs/guide/try-it.md)
-- [29 small demos](scenarios/README.md) on a sample app
+- [32 small demos](scenarios/README.md) on a sample app
 - [What has been tried](docs/guide/what-has-been-tried.md), and what nobody has run yet
 - [Change the skills](docs/guide/change-the-skills.md)
 

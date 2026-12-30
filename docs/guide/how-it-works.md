@@ -5,10 +5,52 @@
 `flow` makes your session the lead. It writes the requirements and the plan, asks you what only you can answer, and gives the rest to workers. A worker starts empty, gets a brief, does one piece of work and hands back a short report. The lead checks the result before it tells you anything.
 
 - **The lead stays clear.** Build logs stay with the worker.
+- **The lead knows Android.** When a worker has a technical question, the lead answers it from your rules, the code, [Android practices](../../skills/flow/references/android-practices.md) and the official documentation. You get only questions about what the app should do.
 - **Fresh eyes.** Whoever wrote the code never reviews or tests it.
 - **Cheaper building.** Workers can use another [model](models.md).
 
 If you call a skill yourself, like `/android-sdlc:testing`, your session does the work without a worker, unless you name a model or it would review its own code.
+
+## A project with tickets
+
+`orchestrator` sits above `flow`. `flow` leads one piece of work, and `orchestrator` decides which piece comes next.
+
+1. It clears up the requirements, cuts the feature into parts, and shows you the parts and the tickets. **Nothing is created before you say yes.**
+2. It creates one ticket for each part, with its criteria and what it waits for, and a parent ticket for the feature.
+3. It takes the tickets in order, each one from its plan to a tested change. While one waits for you, it goes on with the next that can.
+
+You hear from it when it has a question that only you can answer, a plan to approve, a change that you have to merge, something that can't be undone, or when it is stuck. Everything else is there when you ask: `/android-sdlc:orchestrator status`.
+
+The first time, it asks how far it may go, and saves that in `CLAUDE.local.md`, for you only:
+
+| Setting | Values | Without an answer |
+|---|---|---|
+| `tickets` | `github` (needs `gh`), another connected tracker such as `jira` or `linear`, or `none`: `parts.md` is the board | `none` |
+| `git` | `pr`: a branch and a pull request for each ticket. `branch`: only local. `none`: you do it | `none` |
+| `plans` | `ask`: you approve every plan. `safe`: it approves plans without risk, new libraries or migrations | `ask` |
+
+## The approver
+
+Before a change goes into the main branch, `approver` reads all of it with fresh eyes and rates its risk. The risk decides the verdict:
+
+| Risk | Verdict | For example |
+|---|---|---|
+| High | **Reject.** It goes back to the builder | A crash, lost data, a security problem, something that nobody agreed on, weaker tests, a failed check |
+| Medium | **Approve, don't merge.** You merge | No major problem, but it touches stored data, money, sign-in, background work, shared code, new libraries, CI, or it comes from someone else |
+| Low | **Merge** | Texts, looks, tests, or logic inside one feature that its tests cover |
+
+You can also call it yourself: `/android-sdlc:approver 42`.
+
+How far it goes is your choice in each project. Tell it, or `orchestrator`, and it saves a line in `CLAUDE.local.md`:
+
+| Line | What it does on GitHub |
+|---|---|
+| `Approver: report` | Nothing, it only tells you the verdict. This is what you get without a line |
+| `Approver: approve` | Rejects and approves. You merge |
+| `Approver: merge` | All three: it also merges what has a low risk |
+
+- **GitHub lets nobody approve their own pull request.** When Claude uses your account, it can only comment on what it built. If your repository needs an approval, use a second account or person.
+- **The line is not in git on purpose.** Otherwise a pull request could give itself the permission.
 
 ## The files
 
@@ -31,7 +73,7 @@ your-android-project/
 
 - **Criteria have numbers,** `AC-1`, `AC-2` and so on. The plan, the tests and the reports use the same ones.
 - **You can stop after any phase** and go on tomorrow. The plan has the steps with their ticks, and "Checks" with what was reviewed and tested.
-- **Two gates only you can open:** requirements become `Clarified`, and a plan becomes `Approved`.
+- **Two gates only you can open:** requirements become `Clarified`, and a plan becomes `Approved`. With `plans=safe`, `orchestrator` opens the second one for plans without risk.
 - **When a feature is merged,** tell `flow`. It offers to replace the folder with an entry in `history.md`. Git keeps the old files.
 
 ## Short documents, fast runs
@@ -59,7 +101,7 @@ To be faster still, split big features into parts of two or three pull requests,
 |---|---|
 | Small and clear | planning, implementation, testing |
 | Normal feature | requirements, clarification, design, planning, implementation, testing, security testing |
-| Big feature | the same with splitting, then planning to security testing for each part |
+| Big feature | the same with splitting, then planning to security testing for each part. `orchestrator` does that with tickets |
 | Risky change of any size | the same, plus review before testing |
 | Bug, refactoring or a question that needs proof | none of them, use `flow` |
 | Typo or one-line fix | none, just ask for it |
@@ -95,6 +137,7 @@ Your `conventions.md` always wins. Where it says nothing, two short files do: [o
 ## What the checks look for
 
 - **Testing** asks "does it do what we agreed?".
+- **The approver** asks "how bad would it be if this is wrong?". It reads, and doesn't run anything.
 - **Review** asks "what did nobody think of?": updates from an old version, other code that uses what you changed, timing, unusual values and the release build. A problem counts only with a failing test or a walk through the code.
 - **Security testing** looks for the common mistakes: secrets, private data in logs, unsafe storage, open screens and files, unchecked input, and libraries with known problems. The groups follow [OWASP MASVS](https://mas.owasp.org/MASVS/). It is not a penetration test.
 

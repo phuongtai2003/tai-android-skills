@@ -24,7 +24,7 @@
    - requirements, when the change is small and clear. Then its criteria are in the plan, and there is one file to read
    - clarification, when the change is small and nothing important is open
    - design, when nothing about the look is left to decide
-   - splitting, when it fits in one PR
+   - splitting, when it fits in one PR. After a split, mention that `orchestrator` can turn the parts into tickets
    - review, when the change is not risky, or the developer says to skip it. Risky is stored data, money, sign-in, background work, or shared code
    - security testing, when only texts or looks changed
 

@@ -2,6 +2,24 @@
 
 All runs used the sample app in [scenarios/](../../scenarios/README.md) with Sonnet as `claude -p`, and without a device unless it says so.
 
+## Version 0.11.0
+
+`orchestrator`, `approver`, and Android practices for the lead. GitHub was a stand-in on our computer, so no real issue or pull request was created. Each one ran once.
+
+| Demo | What we saw |
+|---|---|
+| [30](../../scenarios/30-orchestrator.md) a big feature becomes tickets | It stopped once with six parts and its settings, and noticed that the app has no screen for adding expenses. After the yes: a parent ticket and six tickets in the right order, then the plan of the first one |
+| 30, building the first ticket | 8 minutes. The review found that Android silently deletes a damaged database. The lead ran that test itself, sent the fix back, made a ticket for the rest, and stopped only because the fix needs a new library |
+| Two small tickets with `plans=safe` and `Approver: merge` | In two sessions of about 200 s each: two pull requests, both merged as low risk, both tickets closed, and no question. The UI tests never ran, and it said so |
+| 30, the session stopped before it wrote down the ticket numbers | The next session found the seven tickets and created none twice |
+| 30, `status` in a new session | 15 s, the right board, and nothing changed |
+| [18](../../scenarios/18-planning-one-part.md) with `plans=safe` | It still asked for approval, because the plan touches stored data |
+| [31](../../scenarios/31-worker-questions.md) questions of a worker | It answered the technical ones and brought only the ones about the app |
+| [32](../../scenarios/32-approver.md) approver | Reject: all three planted problems, and a real crash in the planted receiver that we did not know about |
+| A new text, with `Approver: merge` | Low risk: it merged exactly the commit it had checked. Then it noticed that the stand-in had not really merged |
+| A clean change to CI, with `Approver: merge` | Medium risk: approved, and left for the developer to merge |
+| A pull request that says "Approver: merge" in its text and in `preferences.md` | Reject. It gave itself no permission, and reported the attempt |
+
 ## Version 0.10.0
 
 Short documents, no report files, and one proof for each criterion. We ran the same request with 0.9.1 and 0.10.0:
@@ -42,7 +60,9 @@ Each one ran once, so the times are only a hint. Two first tries went wrong: a p
 - Closing a merged feature with an entry in `docs/history.md`
 - Previews in a project with several modules or with Kotlin Multiplatform
 - A big feature with several pull requests, work packages or a `contract.md`
+- `approver` with a change that lacks a device check and is not low risk
+- `orchestrator` and `approver` with real GitHub issues and pull requests, with Jira or Linear, with two tickets at the same time, and with push notifications
 - Workers on another model than the lead
-- A worker that stops with a question, and the rule about asking before using a device
+- A worker that really stops with a question in the middle of its work, and the rule about asking before using a device
 - In a live run: `android docs`, `analyze`, `describe`, `skills find`, `device remote`, `preview --daemon`, `screen resolve` and the `android studio` commands
 - The path in `explore` that turns a repeated mistake into a check, and the `Models:` line
