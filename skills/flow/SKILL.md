@@ -26,7 +26,7 @@ Read only that one. If a request mixes two kinds, do them one after the other. A
 
 ## Step 2: Get ready to lead
 
-Read [references/principles.md](references/principles.md) and [references/delegating.md](references/delegating.md). Every design decision follows the first, and every worker is briefed and checked as in the second.
+Read [references/principles.md](references/principles.md) and [references/delegating.md](references/delegating.md). Every design decision follows the first, and every worker is briefed, answered and checked as in the second. Open [references/android-practices.md](references/android-practices.md) when you design or a worker has a technical question.
 
 | Input | What it runs |
 |---|---|
@@ -57,6 +57,6 @@ Make a task list with one task for each step, in the playbook's order, before yo
 - **Don't repeat a slow check** when nothing changed since it passed. One proof for each criterion is enough.
 - **Keep every document and report short,** as in [references/short-docs.md](references/short-docs.md).
 - **Go on without a device.** A check that could not run is "not run", never a pass. A rendered preview can still show how a screen looks.
-- **Leave git to the developer.**
+- **Leave git to the developer,** unless `orchestrator` settled it with them.
 
 **Reply:** at most 300 words: what changed for the user of the app first, then what the playbook asks for. Say how you know each thing: you ran it, you read it, a worker reported it, or it is a guess. Name the steps you skipped, which model ran what, and what still needs a device or a decision. If the developer corrected the same thing twice, offer to make it stick with `explore`.

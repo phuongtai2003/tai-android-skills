@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "android-sdlc",
-      "description": "Eleven skills that take an Android feature from an idea to tested, security-checked code, fix bugs and refactor.",
+      "description": "Thirteen skills that take an Android feature from an idea to tested, security-checked code, fix bugs, refactor, coordinate a project with tickets, and check changes before they are merged.",
       "author": {
         "name": "Tai Nguyen"
       },

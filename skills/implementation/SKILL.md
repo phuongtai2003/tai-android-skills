@@ -46,4 +46,4 @@ After your last step, format the code the way the project does, build the app, r
 - **Protect user data.** None in logs, analytics or test files.
 - **Leave git to the developer.**
 
-**Reply:** what was built, what differs from the plan, and which checks passed, failed or did not run. If the feature was split, update the part in `parts.md`. The next phase is `review` if the change is risky (stored data, money, sign-in, background work, shared code), otherwise `testing`.
+**Reply:** what was built, what differs from the plan, and which checks passed, failed or did not run. If the feature was split and has no tickets, update the part in `parts.md`. The next phase is `review` if the change is risky (stored data, money, sign-in, background work, shared code), otherwise `testing`.

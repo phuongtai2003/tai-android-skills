@@ -33,6 +33,6 @@ One line per preference, in the developer's words. Write each one here only, not
 Add these lines only if the developer wants them, word for word, because other skills rely on them:
 
 ```
-Features, bugs and refactorings: load the skill `android-sdlc:flow` before you start. When I ask for only one phase, load the `android-sdlc` skill of that phase. "Can we build this?" is `requirements`, "what could this break?" is `review`, and "is it safe?" is `security-testing`. Questions about how code works and one-line changes need no skill.
+Features, bugs and refactorings: load the skill `android-sdlc:flow` before you start. When I ask for only one phase, load the `android-sdlc` skill of that phase. "Can we build this?" is `requirements`, "what could this break?" is `review`, and "is it safe?" is `security-testing`. A big feature with tickets, or "where are we?", is `orchestrator`, and "can this be merged?" is `approver`. Questions about how code works and one-line changes need no skill.
 Models: build=sonnet test=sonnet
 ```

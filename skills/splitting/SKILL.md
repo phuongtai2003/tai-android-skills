@@ -32,4 +32,4 @@ First come the parts that others depend on, then the most risky ones. Every crit
 
 Settle the parts and their order with the developer, then use [references/parts-template.md](references/parts-template.md), short as in [short-docs.md](../flow/references/short-docs.md).
 
-**Reply:** the overview table. The next phase is `planning`, one part at a time and just before building it, because earlier parts change the code.
+**Reply:** the overview table. For a ticket for each part, use `orchestrator`. The next phase is `planning`, one part at a time and just before building it, because earlier parts change the code.

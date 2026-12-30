@@ -8,6 +8,7 @@ The lead designs, briefs and checks. A worker does one piece of work, reports, a
 | Review | `android-sdlc:review` | Run the test behind each problem and read its line. Drop what doesn't hold, and say how many. Only tests may have changed |
 | Testing | `android-sdlc:testing` | The numbers against `build/test-results/`, every screenshot behind a PASS, and the code behind every FAIL. Don't run the tests again |
 | Security testing | `android-sdlc:security-testing` | The code behind every problem and every PASS that matters |
+| Last check before the merge | `android-sdlc:approver` | The code behind every major problem, and that its commit is still the newest one. Then act on the verdict yourself |
 | Reading a lot of code | none | The places it names. It must not change anything |
 
 **Do it yourself** when the edit is a few lines in one file and you know them already. Then the brief would take longer than the work. Never review or test your own code: whoever wrote it doesn't see its mistakes.
@@ -37,6 +38,21 @@ Run:          the exact commands
 1. **One worker for each phase and each codebase.** All Android work packages go to the same builder. Only when the plan has more than three pull requests, take one for every two or three of them.
 2. **At the same time** run only what can't get in each other's way: testing and security testing, because neither changes code, or work packages in different codebases whose contract is settled. They must not share a device: without a second one, the security tester works without.
 3. **Models:** `haiku`, `sonnet`, `opus` and `fable`. Without a choice, the worker runs on the model of this session. If a chosen one is not available, ask. Don't quietly use another. Start a review with high effort if you can set it.
-4. **Wait for it, and pass its questions on.** It can't talk to the developer and must not guess. Ask them yourself, and send the answers to the same worker.
+4. **Wait for it, and answer its questions,** as below. It can't talk to the developer and must not guess. Send the answer to the same worker.
 5. **What it says is a claim.** Open the diff, or the proof behind its report, before you start the next worker. Tell the developer what you checked yourself and what you only heard.
-6. **Send mistakes back to the same worker.** It still knows the code. A review or a test always gets a new one.
+6. **Send mistakes back to the same worker.** It still knows the code. A review, a test or an approval always gets a new one.
+
+## When a worker asks
+
+**A technical question is yours.** Take the first of these that has the answer:
+
+1. `preferences.md`, `conventions.md`, the plan
+2. the closest code in the project
+3. [android-practices.md](android-practices.md)
+4. the official documentation, or one short experiment
+
+Answer with the decision, the reason in one line, and where it comes from. If you are guessing, say so. If the answer changes the plan, correct the plan first.
+
+**The developer's are:** what the app should do, a new library, more risk, and anything beyond the approved plan. Ask them with your recommendation, and let the worker go on with what doesn't depend on it.
+
+If the same question comes twice, offer to add the answer to `conventions.md`.
