@@ -38,10 +38,10 @@ For a big feature or a whole project, use `orchestrator`. It agrees with you on 
 
 Your session is the lead: it plans, answers the workers' technical questions, asks you the rest, and checks. Fresh [workers](agents/worker.md) build, review and test. It stops for your questions, your approval, and nothing else.
 
-You can choose who does each phase, also [agents of other providers](docs/guide/models.md) such as Codex and Gemini:
+You can choose who does each phase and [with how much effort](docs/guide/models.md), also agents of other providers such as Codex and Gemini:
 
 ```text
-/android-sdlc:flow plan=codex build=sonnet test=agy security=agy approve=codex Show the total of all expenses.
+/android-sdlc:flow plan=codex@high build=sonnet test=agy security=agy approve=codex Show the total of all expenses.
 ```
 
 ## Skills
@@ -68,7 +68,7 @@ Documents are [short on purpose](skills/flow/references/short-docs.md), and repo
 
 ## More
 
-- [How it works](docs/guide/how-it-works.md), [models and agents](docs/guide/models.md), and [a first run on your project](docs/guide/try-it.md)
+- [How it works](docs/guide/how-it-works.md), [models, agents and effort](docs/guide/models.md), and [a first run on your project](docs/guide/try-it.md)
 - [33 small demos](scenarios/README.md) on a sample app
 - [What has been tried](docs/guide/what-has-been-tried.md), and what nobody has run yet
 - [Change the skills](docs/guide/change-the-skills.md)

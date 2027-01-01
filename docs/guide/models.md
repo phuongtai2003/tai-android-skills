@@ -1,9 +1,9 @@
-# Models and agents
+# Models, agents and effort
 
 Your session is the lead. Workers use its model too, unless you choose another one, or an agent of another provider, for a phase:
 
 ```text
-/android-sdlc:flow plan=codex build=sonnet test=agy security=agy approve=codex <idea>
+/android-sdlc:flow plan=codex@high build=sonnet test=agy security=agy approve=codex <idea>
 ```
 
 | Option | Phase | Without it |
@@ -21,13 +21,22 @@ Your session is the lead. Workers use its model too, unless you choose another o
 | `codex`, or `codex:<model>` | The [Codex CLI](https://learn.chatgpt.com/docs/codex/cli), signed in |
 | `agy`, or `agy:<model>` | The Antigravity CLI for Gemini, signed in. `agy models` lists its models |
 
+**Effort** is how hard an agent thinks. Put it after the agent: `sonnet@high`, `codex:<model>@low`. Without it, the phase decides:
+
+| Phase | Effort |
+|---|---|
+| Planning, review, security testing, approver | `high` |
+| Building, testing | `medium` |
+
+You can use `low`, `medium`, `high`, `xhigh` and `max`, as far as the model has them. An effort counts only for its own phase, also when another phase takes over the agent. More effort takes longer and uses more of your plan. The lead keeps the effort of your session.
+
 You can also say it in words, and name another command line agent that you have installed. Claude then finds out how to run it.
 
-**One phase alone** takes `model`: `/android-sdlc:testing model=haiku <feature>`, or `/android-sdlc:review model=codex <feature>`. This works for `implementation`, `review`, `testing`, `security-testing` and `approver`.
+**One phase alone** takes `model`: `/android-sdlc:testing model=haiku <feature>`, or `/android-sdlc:review model=codex@xhigh <feature>`. This works for `implementation`, `review`, `testing`, `security-testing` and `approver`.
 
 **The lead** is the model you start with: `claude --model opus`, or `/model opus` in a session. Requirements, questions and the design always stay with it, because only the lead can talk to you.
 
-**Choose once.** Tell `explore` who should do what. It saves a line in your preferences that `flow` and `orchestrator` use every time: `Models: build=sonnet test=agy approve=codex`. If your team shares `preferences.md`, put the line into `CLAUDE.local.md` instead. It wins over the shared one, and options in the command win over both.
+**Choose once.** Tell `explore` who should do what. It saves a line in your preferences that `flow` and `orchestrator` use every time: `Models: build=sonnet@high test=agy approve=codex`. If your team shares `preferences.md`, put the line into `CLAUDE.local.md` instead. It wins over the shared one, and options in the command win over both.
 
 ## Good to know
 

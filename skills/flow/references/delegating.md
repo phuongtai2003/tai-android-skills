@@ -39,10 +39,11 @@ Run:          the exact commands
 
 1. **One worker for each phase and each codebase.** All Android work packages go to the same builder. Only when the plan has more than three pull requests, take one for every two or three of them.
 2. **At the same time** run only what can't get in each other's way: testing and security testing, because neither changes code, or work packages in different codebases whose contract is settled. They must not share a device: without a second one, the security tester works without.
-3. **Agents:** a Claude model (`haiku`, `sonnet`, `opus`, `fable`) is the model of an `android-sdlc:worker`. An agent of another provider is started as in [other-agents.md](other-agents.md). Without a choice, the worker runs on the model of this session. If a chosen one is not available, ask. Don't quietly use another. Start a review with high effort if you can set it.
-4. **Wait for it, and answer its questions,** as below. It can't talk to the developer and must not guess. Send the answer to the same worker.
-5. **What it says is a claim.** Open the diff, or the proof behind its report, before you start the next worker. Tell the developer what you checked yourself and what you only heard.
-6. **Send mistakes back to the same worker.** It still knows the code. A review, a test or an approval always gets a new one.
+3. **Agents:** a Claude model (`haiku`, `sonnet`, `opus`, `fable`) is the model of an `android-sdlc:worker`. An agent of another provider is started as in [other-agents.md](other-agents.md). Without a choice, the worker runs on the model of this session. If a chosen one is not available, ask. Don't quietly use another.
+4. **Effort:** `high` for planning, review, security testing and the approver, because they decide or judge. `medium` for building and testing. What the developer wrote after `@` (`low`, `medium`, `high`, `xhigh`, `max`) wins, only for that phase. Set it for every worker: as `effort` when you start an `android-sdlc:worker`, or with `--effort`. If an agent doesn't have it, take the next lower one and say so.
+5. **Wait for it, and answer its questions,** as below. It can't talk to the developer and must not guess. Send the answer to the same worker.
+6. **What it says is a claim.** Open the diff, or the proof behind its report, before you start the next worker. Tell the developer what you checked yourself and what you only heard.
+7. **Send mistakes back to the same worker.** It still knows the code. A review, a test or an approval always gets a new one.
 
 ## When a worker asks
 

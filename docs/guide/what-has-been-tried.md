@@ -2,6 +2,18 @@
 
 All runs used the sample app in [scenarios/](../../scenarios/README.md) with Sonnet as `claude -p`, and without a device unless it says so.
 
+## Version 0.13.0
+
+An effort for each phase. Each one ran once, with Sonnet as the lead:
+
+| Demo | What we saw |
+|---|---|
+| [33](../../scenarios/33-several-providers.md) with Codex, Sonnet and Gemini, and `low` for building and testing | Every agent ran with the right effort: `low` where the command said so, otherwise the default of the phase. 7 of 7 unit tests pass, low risk |
+| The first message of `flow` | In two early tries an effort was passed on to another phase. Since the defaults are in the table, both messages that named the efforts were right. A third run stopped for a missing agent without naming them |
+| [32](../../scenarios/32-approver.md) with `model=codex`, and with `model=sonnet@low` | Codex ran with `high`, the default of the phase, and the Claude worker with `low`. Both rejected the change |
+| 32 with `model=agy@max` | Gemini has no `max`, so the lead ran it with `xhigh` and said so |
+| [27](../../scenarios/27-review.md) with `model=sonnet` | The reviewer ran with `high`, and proved the problem with two failing tests |
+
 ## Version 0.12.0
 
 An agent of your choice for each phase, also Codex and Gemini. Each one ran once, with Sonnet as the lead, Codex CLI 0.180.0 and Antigravity CLI 1.6.7:

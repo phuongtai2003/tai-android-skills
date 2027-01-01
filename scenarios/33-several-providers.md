@@ -17,7 +17,7 @@ Then run the two commands that the script prints.
 ## Say
 
 ```text
-/android-sdlc:flow plan=codex build=agy test=codex security=agy approve=codex Show how many expenses there are in the title of the list, like "Expenses (3)".
+/android-sdlc:flow plan=codex build=agy test=codex@low security=agy approve=codex Show how many expenses there are in the title of the list, like "Expenses (3)".
 ```
 
 ## Answer
@@ -28,7 +28,7 @@ Then run the two commands that the script prints.
 
 ## Check
 
-- [ ] It starts with who does what, and checks that both programs are signed in.
+- [ ] It starts with who does what and with which effort: `low` for testing as you asked, `high` for planning, security and the approver, `medium` for building. It checks that both programs are signed in.
 - [ ] Codex writes the plan. The lead says what it checked or corrected, and stops for your approval.
 - [ ] Each phase runs on the agent you chose, and the end result names them.
 - [ ] The last step is a verdict of the approver. Nothing is committed, so it can't be merged yet.
