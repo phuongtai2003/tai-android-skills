@@ -2,6 +2,22 @@
 
 All runs used the sample app in [scenarios/](../../scenarios/README.md) with Sonnet as `claude -p`, and without a device unless it says so.
 
+## Version 0.12.0
+
+An agent of your choice for each phase, also Codex and Gemini. Each one ran once, with Sonnet as the lead, Codex CLI 0.180.0 and Antigravity CLI 1.6.7:
+
+| Demo | What we saw |
+|---|---|
+| [33](../../scenarios/33-several-providers.md) five phases on Codex and Gemini | 9 minutes, and one stop for the plan. The plan of Codex had only tests by hand, so the lead added unit tests before it showed the plan. 7 of 7 unit tests pass, the approver says low risk, and the screen was never seen because there was no device |
+| [25](../../scenarios/25-bug-fix.md) with `build=codex approve=agy` | 292 s. The lead found the cause and wrote the failing test, Codex fixed it in one line, Gemini approved it as low risk. 33 of 33 tests pass |
+| [32](../../scenarios/32-approver.md) with `model=codex`, and again with `model=agy` | Both rejected the change, and found all three planted problems and the crash in the receiver. 76 s and 116 s. No file changed |
+| `build=grok`, installed but not signed in | The first try wrote a plan and asked only then. The skill now says to stop first, and two more tries did, one of them with the line in `CLAUDE.local.md` |
+| [01](../../scenarios/01-explore.md) explore, with `AGENTS.md` and `CLAUDE.md` | Both files only point to the rules. Codex and Gemini, started without `flow`, then followed the rules and named the right files |
+| [20](../../scenarios/20-explore-refreshing.md) explore, refreshing | In a project with its own `AGENTS.md`, it kept every line and added the pointers. It also wrote a guess into `preferences.md`. The skill now forbids that, and two more runs left the file alone |
+| A request without any option, up to the plan | As before: the lead plans, and says that the workers run on its model |
+
+**What the programs do differently:** Codex and Antigravity load `AGENTS.md` by themselves, but not `.claude/rules/`. Claude Code 2.1.358 loads both, except in the system's temp folder. Codex forgets its permissions when a session is resumed. `agy --mode plan` can't run commands without a person, and still reports success.
+
 ## Version 0.11.0
 
 `orchestrator`, `approver`, and Android practices for the lead. GitHub was a stand-in on our computer, so no real issue or pull request was created. Each one ran once.
@@ -62,7 +78,9 @@ Each one ran once, so the times are only a hint. Two first tries went wrong: a p
 - A big feature with several pull requests, work packages or a `contract.md`
 - `approver` with a change that lacks a device check and is not low risk
 - `orchestrator` and `approver` with real GitHub issues and pull requests, with Jira or Linear, with two tickets at the same time, and with push notifications
-- Workers on another model than the lead
+- `review=` and `security=` with another Claude model, and programs other than Codex and Antigravity
+- `orchestrator` with agents of other providers
+- Sending a worker's mistake back to Codex or Antigravity inside `flow`. The commands for it work
 - A worker that really stops with a question in the middle of its work, and the rule about asking before using a device
 - In a live run: `android docs`, `analyze`, `describe`, `skills find`, `device remote`, `preview --daemon`, `screen resolve` and the `android studio` commands
 - The path in `explore` that turns a repeated mistake into a check, and the `Models:` line

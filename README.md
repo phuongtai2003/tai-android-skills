@@ -36,7 +36,13 @@ For a big feature or a whole project, use `orchestrator`. It agrees with you on 
 /android-sdlc:orchestrator status
 ```
 
-Your session is the lead: it plans, answers the workers' technical questions, asks you the rest, and checks. Fresh [workers](agents/worker.md) build, review and test, on [another model](docs/guide/models.md) if you like. It stops for your questions, your approval, and nothing else.
+Your session is the lead: it plans, answers the workers' technical questions, asks you the rest, and checks. Fresh [workers](agents/worker.md) build, review and test. It stops for your questions, your approval, and nothing else.
+
+You can choose who does each phase, also [agents of other providers](docs/guide/models.md) such as Codex and Gemini:
+
+```text
+/android-sdlc:flow plan=codex build=sonnet test=agy security=agy approve=codex Show the total of all expenses.
+```
 
 ## Skills
 
@@ -46,7 +52,7 @@ Your session is the lead: it plans, answers the workers' technical questions, as
 |---|---|---|
 | [orchestrator](skills/orchestrator/SKILL.md) | Coordinates a project: parts, tickets, order, and what needs you | Tickets, and a change ready to merge for each |
 | [flow](skills/flow/SKILL.md) | Leads a feature, a bug fix, a refactoring or an investigation | The result and its proof |
-| [explore](skills/explore/SKILL.md) | Learns your project and writes down its rules | `project-overview.md`, `.claude/rules/` |
+| [explore](skills/explore/SKILL.md) | Learns your project and writes down its rules | `project-overview.md`, `.claude/rules/`, `AGENTS.md`, `CLAUDE.md` |
 | [requirements](skills/requirements/SKILL.md) | Turns an idea into criteria, and checks if it can be built | `requirements.md` |
 | [clarification](skills/clarification/SKILL.md) | Asks you what is still missing | The same file, `Clarified` |
 | [design](skills/design/SKILL.md) | Optional: agrees on the look, from Figma, screenshots or a talk | `design.md` |
@@ -62,8 +68,8 @@ Documents are [short on purpose](skills/flow/references/short-docs.md), and repo
 
 ## More
 
-- [How it works](docs/guide/how-it-works.md), [models](docs/guide/models.md), and [a first run on your project](docs/guide/try-it.md)
-- [32 small demos](scenarios/README.md) on a sample app
+- [How it works](docs/guide/how-it-works.md), [models and agents](docs/guide/models.md), and [a first run on your project](docs/guide/try-it.md)
+- [33 small demos](scenarios/README.md) on a sample app
 - [What has been tried](docs/guide/what-has-been-tried.md), and what nobody has run yet
 - [Change the skills](docs/guide/change-the-skills.md)
 

@@ -27,6 +27,7 @@ Nothing.
 - [ ] `conventions.md` no longer says that `AddExpenseViewModel` uses `LiveData`, and it has a rule for Turbine.
 - [ ] The solved problems are gone from "Known gaps" in the overview.
 - [ ] `preferences.md` is unchanged. Those are your words.
+- [ ] `AGENTS.md` and `CLAUDE.md` still only point to the rules.
 
 ## Worth pointing out
 

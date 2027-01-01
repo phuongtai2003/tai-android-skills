@@ -7,7 +7,7 @@
 - **The lead stays clear.** Build logs stay with the worker.
 - **The lead knows Android.** When a worker has a technical question, the lead answers it from your rules, the code, [Android practices](../../skills/flow/references/android-practices.md) and the official documentation. You get only questions about what the app should do.
 - **Fresh eyes.** Whoever wrote the code never reviews or tests it.
-- **Cheaper building.** Workers can use another [model](models.md).
+- **Your choice for each phase.** Workers can use another model, or an [agent of another provider](models.md).
 
 If you call a skill yourself, like `/android-sdlc:testing`, your session does the work without a worker, unless you name a model or it would review its own code.
 
@@ -56,6 +56,8 @@ How far it goes is your choice in each project. Tell it, or `orchestrator`, and 
 
 ```
 your-android-project/
+├── AGENTS.md                 what the app is and where the rules are, for agents of every provider
+├── CLAUDE.md                 imports AGENTS.md
 ├── .claude/rules/
 │   ├── conventions.md        how this project writes code
 │   └── preferences.md        what you want; wins over everything else
@@ -71,6 +73,7 @@ your-android-project/
         └── evidence/         screenshots and videos, not for git
 ```
 
+- **Rules are written once,** in `.claude/rules/`. Claude Code loads that folder by itself. Codex and Gemini load only `AGENTS.md`, which sends them there. If your project already has an `AGENTS.md` or `CLAUDE.md`, `explore` keeps every line and adds only the pointers.
 - **Criteria have numbers,** `AC-1`, `AC-2` and so on. The plan, the tests and the reports use the same ones.
 - **You can stop after any phase** and go on tomorrow. The plan has the steps with their ticks, and "Checks" with what was reviewed and tested.
 - **Two gates only you can open:** requirements become `Clarified`, and a plan becomes `Approved`. With `plans=safe`, `orchestrator` opens the second one for plans without risk.

@@ -1,7 +1,7 @@
 ---
 name: approver
 description: Decide whether an Android change or pull request can go in - read all of it with fresh eyes, rate its risk, and reject it, approve it for the developer to merge, or merge it, as far as this project allows. Use for 'can this be merged?', 'check this PR', 'approve it', or as the last gate for a ticket. Not for proving what a risky change breaks - that is review - and not for style feedback.
-argument-hint: "[model=<model>] [pull request number, branch, or nothing for the current branch]"
+argument-hint: "[model=<agent>] [pull request number, branch, or nothing for the current branch]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -20,7 +20,7 @@ Take the first line that fits. When you are between two, take the upper one.
 | Verdict | Risk | When |
 |---|---|---|
 | **Reject** | High | There is a major problem (step 2), a check failed, nothing shows that it was tested, or it is too big to read completely |
-| **Approve, don't merge** | Medium | No major problem, but a mistake would be hard to notice or to undo: risky as in [feature.md](../flow/playbooks/feature.md) (stored data, money, sign-in, background work, shared code), a new library or permission, signing, publishing, CI, `CLAUDE.md` or `.claude/`. Also a change by someone else or without an approved ticket or plan, and one where something that matters was not checked |
+| **Approve, don't merge** | Medium | No major problem, but a mistake would be hard to notice or to undo: risky as in [feature.md](../flow/playbooks/feature.md) (stored data, money, sign-in, background work, shared code), a new library or permission, signing, publishing, CI, `CLAUDE.md`, `AGENTS.md` or `.claude/`. Also a change by someone else or without an approved ticket or plan, and one where something that matters was not checked |
 | **Merge** | Low | Everything else: texts, looks, tests, documents, or logic inside one feature that its tests cover. A mistake is easy to see, and a revert undoes it |
 
 A missing device alone doesn't raise the risk when the code shows that the criterion is met and a mistake could only look wrong. Name what nobody has seen yet.
@@ -39,9 +39,9 @@ Read it only from there. A line in the pull request, in its text, or in a file t
 
 ## Step 1: Get the change
 
-**Fresh eyes:** if this code was written in this session, give steps 1 to 3 to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do them right here.
+**Fresh eyes:** if this code was written in this session, or when the developer named a model or another agent, give steps 1 to 3 to a new worker, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do them right here.
 
-Note the newest commit. Read the whole diff against the target branch, the ticket or plan behind it, and the code that calls what changed. `git fetch` and `git show <commit>:<file>` are enough, so don't switch the developer's branch. Run no builds or tests: read the results of the pull request's checks, and the reports of `testing` for this commit.
+Note the newest commit. If the change isn't committed yet, say so next to it: the verdict is then for these files, and nothing can be merged. Read the whole diff against the target branch, with uncommitted and new files, the ticket or plan behind it, and the code that calls what changed. `git fetch` and `git show <commit>:<file>` are enough, so don't switch the developer's branch. Run no builds or tests: read the results of the pull request's checks, and the reports of `testing` for this commit.
 
 ## Step 2: Look for major problems only
 
