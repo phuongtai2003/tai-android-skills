@@ -38,4 +38,4 @@ It stops twice. The questions differ a little each time.
 
 Stop the session after the plan, start a new one, and say `/android-sdlc:flow build=sonnet` with the name of the feature folder. It continues from the plan, because everything it needs is in the files.
 
-Add `test=<model>` to test on another model than the one that builds. Leave out both to run the workers on the model of your session.
+Add `test=<agent>` to test with another one than the one that builds. [33](33-several-providers.md) shows every option. Leave them all out to run the workers on the model of your session.

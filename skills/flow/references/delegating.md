@@ -4,6 +4,7 @@ The lead designs, briefs and checks. A worker does one piece of work, reports, a
 
 | Work | Skill in the brief | Check when it is back |
 |---|---|---|
+| Planning, only with `plan` | `android-sdlc:planning` | Every file it names exists or is marked as new, every criterion has a test case, and the design follows the project's rules. Correct it before the developer sees it |
 | Building, bug fix, refactoring | `android-sdlc:implementation` | The changed files against the plan, the numbers in `build/test-results/`, and the diff. Read the risky parts line by line: stored data, security, money, deletes, and what differs from the plan. Run the unit tests yourself only when testing doesn't come next |
 | Review | `android-sdlc:review` | Run the test behind each problem and read its line. Drop what doesn't hold, and say how many. Only tests may have changed |
 | Testing | `android-sdlc:testing` | The numbers against `build/test-results/`, every screenshot behind a PASS, and the code behind every FAIL. Don't run the tests again |
@@ -37,7 +38,7 @@ Run:          the exact commands
 
 1. **One worker for each phase and each codebase.** All Android work packages go to the same builder. Only when the plan has more than three pull requests, take one for every two or three of them.
 2. **At the same time** run only what can't get in each other's way: testing and security testing, because neither changes code, or work packages in different codebases whose contract is settled. They must not share a device: without a second one, the security tester works without.
-3. **Models:** `haiku`, `sonnet`, `opus` and `fable`. Without a choice, the worker runs on the model of this session. If a chosen one is not available, ask. Don't quietly use another. Start a review with high effort if you can set it.
+3. **Agents:** a Claude model (`haiku`, `sonnet`, `opus`, `fable`) is the model of an `android-sdlc:worker`. An agent of another provider is started as in [other-agents.md](other-agents.md). Without a choice, the worker runs on the model of this session. If a chosen one is not available, ask. Don't quietly use another. Start a review with high effort if you can set it.
 4. **Wait for it, and answer its questions,** as below. It can't talk to the developer and must not guess. Send the answer to the same worker.
 5. **What it says is a claim.** Open the diff, or the proof behind its report, before you start the next worker. Tell the developer what you checked yourself and what you only heard.
 6. **Send mistakes back to the same worker.** It still knows the code. A review, a test or an approval always gets a new one.

@@ -7,7 +7,7 @@
 - **The lead stays clear.** Build logs stay with the worker.
 - **The lead knows Android.** When a worker has a technical question, the lead answers it from your rules, the code, [Android practices](../../skills/flow/references/android-practices.md) and the official documentation. You get only questions about what the app should do.
 - **Fresh eyes.** Whoever wrote the code never reviews or tests it.
-- **Cheaper building.** Workers can use another [model](models.md).
+- **Your choice for each phase.** Workers can use another model, or an [agent of another provider](models.md).
 
 If you call a skill yourself, like `/android-sdlc:testing`, your session does the work without a worker, unless you name a model or it would review its own code.
 

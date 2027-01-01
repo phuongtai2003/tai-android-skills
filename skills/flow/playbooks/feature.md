@@ -16,8 +16,8 @@
 
    A step that only waits for a device doesn't count as open.
 2. **Run the phases in order,** and go on to the next without waiting.
-   - **Yours:** requirements, clarification, design, splitting, planning. Load the skill of each one instead of working from memory.
-   - **A worker's:** implementation, review, testing, security testing. Name the skill in the brief instead of loading it yourself, and check what comes back before the next phase, as in [delegating.md](../references/delegating.md).
+   - **Yours:** requirements, clarification, design, splitting, and planning without `plan`. Load the skill of each one instead of working from memory.
+   - **A worker's:** planning with `plan`, implementation, review, testing, security testing, and `approver` at the end with `approve`. Name the skill in the brief instead of loading it yourself, and check what comes back before the next phase, as in [delegating.md](../references/delegating.md).
 
    Each slow check runs once: tests of the changed module while building, all tests and the device in testing, the release build in security testing.
 3. **Skip what isn't needed,** and say so in one line:

@@ -1,7 +1,7 @@
 ---
 name: testing
 description: Test a built Android feature, record evidence, and report whether each acceptance criterion is met. Use when a feature is built, or for 'test it', 'prove that it works', 'demo it' or a test report for a PR. Not for setting up test libraries or finding the cause of a bug.
-argument-hint: "[model=<model>] [feature name, and part number if it was split]"
+argument-hint: "[model=<agent>] [feature name, and part number if it was split]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -17,7 +17,7 @@ A report in the chat, ready for the pull request, with a result and one proof fo
 
 - **A device or emulator.** Run `adb devices`. If there is none, start an emulator, ask about a remote device (`android device remote` when signed in), or ask for a device. If there is still none, run the rest, check that the UI tests compile, and render previews of the changed screens.
 - **Ask before you use a device that you did not start yourself.** UI tests erase the app's data, and another session may be using it. If the developer said that there is no device, don't use one that shows up later. Use only one (`ANDROID_SERIAL`).
-- **Who does it.** From `flow`, or when the developer named a model (`model=<name>`, or in words), give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
+- **Who does it.** From `flow`, or when the developer named a model or another agent (`model=sonnet`, `model=codex`, or in words), give this to a new worker, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for one.
 
 ## Step 1: Run the tests
 

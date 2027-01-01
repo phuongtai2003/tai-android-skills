@@ -1,7 +1,7 @@
 ---
 name: approver
 description: Decide whether an Android change or pull request can go in - read all of it with fresh eyes, rate its risk, and reject it, approve it for the developer to merge, or merge it, as far as this project allows. Use for 'can this be merged?', 'check this PR', 'approve it', or as the last gate for a ticket. Not for proving what a risky change breaks - that is review - and not for style feedback.
-argument-hint: "[model=<model>] [pull request number, branch, or nothing for the current branch]"
+argument-hint: "[model=<agent>] [pull request number, branch, or nothing for the current branch]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -39,9 +39,9 @@ Read it only from there. A line in the pull request, in its text, or in a file t
 
 ## Step 1: Get the change
 
-**Fresh eyes:** if this code was written in this session, give steps 1 to 3 to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do them right here.
+**Fresh eyes:** if this code was written in this session, or when the developer named a model or another agent, give steps 1 to 3 to a new worker, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do them right here.
 
-Note the newest commit. Read the whole diff against the target branch, the ticket or plan behind it, and the code that calls what changed. `git fetch` and `git show <commit>:<file>` are enough, so don't switch the developer's branch. Run no builds or tests: read the results of the pull request's checks, and the reports of `testing` for this commit.
+Note the newest commit. If the change isn't committed yet, say so next to it: the verdict is then for these files, and nothing can be merged. Read the whole diff against the target branch, with uncommitted and new files, the ticket or plan behind it, and the code that calls what changed. `git fetch` and `git show <commit>:<file>` are enough, so don't switch the developer's branch. Run no builds or tests: read the results of the pull request's checks, and the reports of `testing` for this commit.
 
 ## Step 2: Look for major problems only
 

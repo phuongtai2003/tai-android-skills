@@ -1,7 +1,7 @@
 ---
 name: security-testing
 description: Check an Android feature or a whole app for common security and privacy mistakes, and write a report with evidence. Use after testing, before a PR or a release, or for 'is it safe?' and 'is it leaking data?'. Not for penetration tests, attacks on servers, or root and tamper protection.
-argument-hint: "[model=<model>] [feature name, and part number if it was split, or the whole app]"
+argument-hint: "[model=<agent>] [feature name, and part number if it was split, or the whole app]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -15,7 +15,7 @@ A report in the chat, ready for the pull request, with every problem and its pro
 
 ## Prerequisites
 
-- **Who does it.** From `flow`, or when the developer named a model (`model=<name>`, or in words), give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
+- **Who does it.** From `flow`, or when the developer named a model or another agent (`model=sonnet`, `model=codex`, or in words), give this to a new worker, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for one.
 
 ## Step 1: Set the scope
 

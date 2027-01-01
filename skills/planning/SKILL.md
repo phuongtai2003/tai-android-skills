@@ -15,6 +15,8 @@ Decide how the feature will be built and tested, and let the developer review it
 
 If the plan already exists, keep the ticks, add steps for what changed, and set the status back to `Waiting for review`.
 
+If you are a worker, the lead shows the plan to the developer. Leave the status at `Waiting for review`, and put your open questions into your report.
+
 ## Step 1: Read
 
 - **`requirements.md`, and `design.md` if it exists.** Settle open questions that would change the plan. For one part, read only what `parts.md` and the plans of earlier parts say about it.

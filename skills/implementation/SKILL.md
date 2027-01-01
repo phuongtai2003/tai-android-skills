@@ -1,7 +1,7 @@
 ---
 name: implementation
 description: Build an Android feature from its approved plan, step by step, with tests. Use when a plan is approved and the developer says to start, continue or resume, or wants the problems from a review, test or security report fixed. Not for a feature without a plan, or a bug whose cause nobody knows.
-argument-hint: "[model=<model>] [feature name, and part number if it was split]"
+argument-hint: "[model=<agent>] [feature name, and part number if it was split]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -16,7 +16,7 @@ Every step of the plan is done and ticked, its tests are written, and build, uni
 ## Prerequisites
 
 - **An approved plan:** `docs/features/<feature>/plan.md` (or `plan-part-<n>.md`). If it is not `Approved`, ask for that first. For a bug fix or refactoring from `flow`, the brief takes its place.
-- **Who does it.** From `flow`, or when the developer named a model (`model=<name>`, or in words), give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
+- **Who does it.** From `flow`, or when the developer named a model or another agent (`model=sonnet`, `model=codex`, or in words), give this to a new worker, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for one.
 
 ## Step 1: Find where to start
 

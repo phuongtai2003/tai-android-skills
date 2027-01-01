@@ -1,6 +1,6 @@
 # Scenarios
 
-Thirty-two small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
+Thirty-three small demos of the skills, all on the same sample app. Each one starts from its own ready-made copy, so you can show them in any order and nothing has to go right first.
 
 | # | Skill | Setup |
 |---|---|---|
@@ -36,6 +36,7 @@ Thirty-two small demos of the skills, all on the same sample app. Each one start
 | [30](30-orchestrator.md) | orchestrator, a big feature becomes tickets | 01, then 09-setup |
 | [31](31-worker-questions.md) | flow, the lead answers a worker's questions | 01 |
 | [32](32-approver.md) | approver, stopping a change with major problems | 12, then 24-setup |
+| [33](33-several-providers.md) | flow, with agents of several providers | 01 |
 
 **Setup** is where the scenario starts. "03" means the project looks as it did at the end of scenario 03. "baseline" is the untouched sample app. "09-setup" is something extra that we add, such as a second feature or a bug.
 

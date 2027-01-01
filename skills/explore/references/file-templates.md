@@ -36,3 +36,5 @@ Add these lines only if the developer wants them, word for word, because other s
 Features, bugs and refactorings: load the skill `android-sdlc:flow` before you start. When I ask for only one phase, load the `android-sdlc` skill of that phase. "Can we build this?" is `requirements`, "what could this break?" is `review`, and "is it safe?" is `security-testing`. A big feature with tickets, or "where are we?", is `orchestrator`, and "can this be merged?" is `approver`. Questions about how code works and one-line changes need no skill.
 Models: build=sonnet test=sonnet
 ```
+
+`Models:` takes `plan`, `build`, `review`, `test`, `security` and `approve`, each with a Claude model, `codex`, `agy`, or one with its model, like `codex:<model>`. Write only those that the developer chose.

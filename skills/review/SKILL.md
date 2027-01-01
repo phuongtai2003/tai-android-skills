@@ -1,7 +1,7 @@
 ---
 name: review
 description: Try to break an Android change before it ships, and prove every problem with a run. Use for 'what could this break?', a diff the developer doesn't trust yet, or risky code such as stored data, money, sign-in or background work. Not for style feedback, or for checking that a feature meets its requirements.
-argument-hint: "[model=<model>] [feature name and part number, a branch, or files]"
+argument-hint: "[model=<agent>] [feature name and part number, a branch, or files]"
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
@@ -15,7 +15,7 @@ A report in the chat, ready for the pull request. Every problem in it has a proo
 
 ## Prerequisites
 
-- **Fresh eyes.** From `flow`, when this code was written in this session, or when the developer named a model, give this to a new `android-sdlc:worker`, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for a model.
+- **Fresh eyes.** From `flow`, when this code was written in this session, or when the developer named a model or another agent, give this to a new worker, as in [delegating.md](../flow/references/delegating.md). Otherwise, or if you are the worker, do it right here and don't ask for one.
 
 ## Step 1: Get the change
 
