@@ -37,7 +37,7 @@ Features, bugs and refactorings: load the skill `android-sdlc:flow` before you s
 Models: build=sonnet test=sonnet
 ```
 
-`Models:` takes `plan`, `build`, `review`, `test`, `security` and `approve`, each with a Claude model, `codex`, `agy`, or one with its model, like `codex:<model>`. Write only those that the developer chose.
+`Models:` takes `plan`, `build`, `review`, `test`, `security` and `approve`, each with a Claude model, `codex`, `agy`, or one with its model, like `codex:<model>`. `@<effort>` can follow, like `sonnet@high`. Write only those that the developer chose.
 
 ## `AGENTS.md`
 

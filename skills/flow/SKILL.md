@@ -30,22 +30,22 @@ Read [references/principles.md](references/principles.md) and [references/delega
 
 The developer can choose who does each phase:
 
-| Input | What it runs | Without it |
-|---|---|---|
-| `plan=<agent>` | planning | you |
-| `build=<agent>` | implementation, bug fixes, refactoring | the model of this session |
-| `review=<agent>` | review | the model of this session |
-| `test=<agent>` | testing | the one of `build` |
-| `security=<agent>` | security testing | the one of `build` |
-| `approve=<agent>` | approver, as the last step of every playbook that changes code | no approver, unless `orchestrator` leads |
+| Input | What it runs | Without it | Effort |
+|---|---|---|---|
+| `plan=<agent>` | planning | you, with the effort of this session | `high` |
+| `build=<agent>` | implementation, bug fixes, refactoring | the model of this session | `medium` |
+| `review=<agent>` | review | the model of this session | `high` |
+| `test=<agent>` | testing | the agent of `build` | `medium` |
+| `security=<agent>` | security testing | the agent of `build` | `high` |
+| `approve=<agent>` | approver, as the last step of every playbook that changes code | no approver, unless `orchestrator` leads | `high` |
 
-An agent is a Claude model (`haiku`, `sonnet`, `opus`, `fable`), or a program of another provider, with its model if they want one: `codex`, `codex:<model>`, `agy`, `agy:<model>`. For those, read [references/other-agents.md](references/other-agents.md).
+An agent is a Claude model (`haiku`, `sonnet`, `opus`, `fable`), or a program of another provider, with its model if they want one: `codex`, `codex:<model>`, `agy`, `agy:<model>`. For those, read [references/other-agents.md](references/other-agents.md). `@<effort>` at the end of any agent says how hard it thinks, like `sonnet@high` or `codex:<model>@low`. It replaces the effort in the table for that phase only: with `build=codex@low`, testing also runs on `codex`, but with `medium`.
 
 What the request doesn't name comes from the `Models:` line in `CLAUDE.local.md`, then from the one in `.claude/rules/preferences.md`. Never ask for an agent that nobody chose.
 
 ## Step 3: Say what you will do
 
-Write this to the developer now, before you look at the project or call another tool: the goal as you understood it, the playbook, and which agent does what. Two or three lines. It is their chance to stop you early.
+Write this to the developer now, before you look at the project or call another tool: the goal as you understood it, the playbook, and which agent does what with which effort. Two or three lines. It is their chance to stop you early.
 
 Then check that the agents of other providers are installed and signed in. **If one isn't, stop here and ask** which agent to use instead, before you read the project or plan anything.
 
