@@ -12,9 +12,11 @@ An agent of your choice for each phase, also Codex and Gemini. Each one ran once
 | [25](../../scenarios/25-bug-fix.md) with `build=codex approve=agy` | 292 s. The lead found the cause and wrote the failing test, Codex fixed it in one line, Gemini approved it as low risk. 33 of 33 tests pass |
 | [32](../../scenarios/32-approver.md) with `model=codex`, and again with `model=agy` | Both rejected the change, and found all three planted problems and the crash in the receiver. 76 s and 116 s. No file changed |
 | `build=grok`, installed but not signed in | The first try wrote a plan and asked only then. The skill now says to stop first, and two more tries did, one of them with the line in `CLAUDE.local.md` |
+| [01](../../scenarios/01-explore.md) explore, with `AGENTS.md` and `CLAUDE.md` | Both files only point to the rules. Codex and Gemini, started without `flow`, then followed the rules and named the right files |
+| [20](../../scenarios/20-explore-refreshing.md) explore, refreshing | In a project with its own `AGENTS.md`, it kept every line and added the pointers. It also wrote a guess into `preferences.md`. The skill now forbids that, and two more runs left the file alone |
 | A request without any option, up to the plan | As before: the lead plans, and says that the workers run on its model |
 
-**What the programs do differently:** Codex forgets its permissions when a session is resumed. `agy --mode plan` can't run commands without a person, and still reports success.
+**What the programs do differently:** Codex and Antigravity load `AGENTS.md` by themselves, but not `.claude/rules/`. Claude Code 2.1.358 loads both, except in the system's temp folder. Codex forgets its permissions when a session is resumed. `agy --mode plan` can't run commands without a person, and still reports success.
 
 ## Version 0.11.0
 

@@ -21,7 +21,8 @@ A worker starts without this conversation. What the brief leaves out, it has to 
 ```
 Goal:         the result in one or two lines, and the developer's own words
 Skill:        the skill to load
-Read first:   full paths: principles.md, requirements.md, the plan or playbook, the feature to copy
+Read first:   full paths: the project's preferences.md and conventions.md, principles.md,
+              requirements.md, the plan or playbook, the feature to copy
 Project:      its folder, and the branch to compare with
 Yours:        the steps or work packages, and the files it may change
 Data shape:   the types and who owns them, or the heading in the plan

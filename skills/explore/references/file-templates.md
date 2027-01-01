@@ -38,3 +38,22 @@ Models: build=sonnet test=sonnet
 ```
 
 `Models:` takes `plan`, `build`, `review`, `test`, `security` and `approve`, each with a Claude model, `codex`, `agy`, or one with its model, like `codex:<model>`. Write only those that the developer chose.
+
+## `AGENTS.md`
+
+Leave out a line when its file doesn't exist.
+
+```
+# <Project>
+<What the app does, in one line>
+
+- **Rules:** before you plan, change or review code, read `.claude/rules/preferences.md` and `.claude/rules/conventions.md`, unless they are already loaded. The first one wins.
+- **Where things are:** `docs/project-overview.md`
+- **Features in work:** `docs/features/<feature>/`. Finished ones are in `docs/history.md`.
+```
+
+## `CLAUDE.md`
+
+```
+@AGENTS.md
+```

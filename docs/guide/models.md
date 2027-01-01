@@ -33,6 +33,7 @@ You can also say it in words, and name another command line agent that you have 
 
 - **Your code goes to the provider you choose,** and the work counts against your plan there.
 - **Agents of other providers work in their own sandbox.** They can change the project, and Codex also Gradle's and Android's folders in your home. `approver` runs read-only with Codex. `agy` has no such mode that can still run commands, so the lead checks that nothing changed.
+- **Every agent gets your project's rules.** They are in each brief. If you start Codex or Gemini yourself, `AGENTS.md` sends them there. `explore` writes that file.
 - **A missing agent never gets replaced quietly.** The lead checks at the start, and asks you.
 - **Let different providers build and approve.** They tend to make different mistakes.
 - **Give the lead a strong model.** It is the one that notices when a worker is wrong. Its session stays small, because builds and logs stay with the workers.

@@ -20,7 +20,7 @@ Take the first line that fits. When you are between two, take the upper one.
 | Verdict | Risk | When |
 |---|---|---|
 | **Reject** | High | There is a major problem (step 2), a check failed, nothing shows that it was tested, or it is too big to read completely |
-| **Approve, don't merge** | Medium | No major problem, but a mistake would be hard to notice or to undo: risky as in [feature.md](../flow/playbooks/feature.md) (stored data, money, sign-in, background work, shared code), a new library or permission, signing, publishing, CI, `CLAUDE.md` or `.claude/`. Also a change by someone else or without an approved ticket or plan, and one where something that matters was not checked |
+| **Approve, don't merge** | Medium | No major problem, but a mistake would be hard to notice or to undo: risky as in [feature.md](../flow/playbooks/feature.md) (stored data, money, sign-in, background work, shared code), a new library or permission, signing, publishing, CI, `CLAUDE.md`, `AGENTS.md` or `.claude/`. Also a change by someone else or without an approved ticket or plan, and one where something that matters was not checked |
 | **Merge** | Low | Everything else: texts, looks, tests, documents, or logic inside one feature that its tests cover. A mistake is easy to see, and a revert undoes it |
 
 A missing device alone doesn't raise the risk when the code shows that the criterion is met and a mistake could only look wrong. Name what nobody has seen yet.

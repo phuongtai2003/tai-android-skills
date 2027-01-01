@@ -52,7 +52,7 @@ You can choose who does each phase, also [agents of other providers](docs/guide/
 |---|---|---|
 | [orchestrator](skills/orchestrator/SKILL.md) | Coordinates a project: parts, tickets, order, and what needs you | Tickets, and a change ready to merge for each |
 | [flow](skills/flow/SKILL.md) | Leads a feature, a bug fix, a refactoring or an investigation | The result and its proof |
-| [explore](skills/explore/SKILL.md) | Learns your project and writes down its rules | `project-overview.md`, `.claude/rules/` |
+| [explore](skills/explore/SKILL.md) | Learns your project and writes down its rules | `project-overview.md`, `.claude/rules/`, `AGENTS.md`, `CLAUDE.md` |
 | [requirements](skills/requirements/SKILL.md) | Turns an idea into criteria, and checks if it can be built | `requirements.md` |
 | [clarification](skills/clarification/SKILL.md) | Asks you what is still missing | The same file, `Clarified` |
 | [design](skills/design/SKILL.md) | Optional: agrees on the look, from Figma, screenshots or a talk | `design.md` |
